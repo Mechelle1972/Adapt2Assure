@@ -980,7 +980,7 @@ html[data-theme=light] .simlabel{color:#3C4A66}
 html[data-theme=light] .dockfoot{color:#3C4A66}
 
 /* ---- narrow desktops and phones ---- */
-@media (max-width:1340px){.mainnav button span{display:none}.mainnav button{padding:0 10px}}
+
 @media (max-width:1180px){.mainnav button{padding:0 9px}}
 @media (max-width:760px){
   .ltiles,.ltiles.c4{grid-template-columns:1fr}
@@ -1015,6 +1015,67 @@ html[data-theme=light] body[data-pillar] .ltiles .lt-g{color:var(--blue-text)}
 html[data-theme=dark] .xsteps button.on span{background:var(--accent,var(--blue));color:#0E131B}
 html[data-theme=light] .xsteps button.on span{background:var(--accent,var(--blue));color:#fff}
 .xsteps button.done span{color:var(--text2);border-color:var(--line2)}
+
+/* ---- v2.3 sandbox-mirror components ---- */
+.labchip{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--text2);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.xfield .xf-h{display:block;font-size:13.5px;color:var(--muted);margin-top:5px;line-height:1.45}
+.xfind .xf-h2{display:flex;gap:9px;align-items:baseline;justify-content:space-between}
+.apvbox{border:1px solid var(--line2);border-radius:var(--r);padding:12px 14px;background:var(--s2);margin:0 0 12px}
+.apvbox .apv-h{display:flex;gap:8px;align-items:center;font-size:15.5px;margin-bottom:8px;color:var(--amber)}
+.apvbox .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 8px;font-size:14.5px}
+.apvbox dt{color:var(--muted)}
+.apvbox dd{margin:0;color:var(--text)}
+ol.xnum{list-style:none;counter-reset:xn;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+ol.xnum li{counter-increment:xn;display:grid;grid-template-columns:24px 1fr;gap:9px;font-size:15px}
+ol.xnum li::before{content:counter(xn);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line2);font-size:13px;color:var(--accent,var(--blue))}
+ol.xnum li b{display:block}
+ol.xnum li span{display:block;color:var(--muted);font-size:14px;line-height:1.45}
+.whygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-bottom:12px}
+.whycard{border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:var(--r);background:var(--s1);padding:12px 14px}
+html[data-theme=light] .whycard{background:#fff;box-shadow:var(--shadow)}
+.whycard b{display:block;font-size:15.5px;margin-bottom:4px}
+.whycard span{display:block;font-size:14px;color:var(--text2);line-height:1.45}
+.whycard em{display:block;font-style:normal;font-size:13.5px;color:var(--blue-text);margin-top:6px;font-weight:600}
+.lp-b.comm .lrow{padding:5px 0}
+@media (max-width:1100px){.whygrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-height:800px){
+  .whycard{padding:10px 12px}.whycard b{font-size:14.5px}.whycard span{font-size:13px}.whycard em{font-size:13px;margin-top:4px}
+  .whygrid{gap:9px;margin-bottom:10px}
+  .apvbox{padding:10px 12px}
+}
+
+.commgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.clist{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}
+.citem{display:grid;grid-template-columns:16px 1fr;gap:7px;align-items:start;font-size:14.5px}
+.citem svg{color:var(--accent,var(--blue));margin-top:3px}
+.citem b{display:block;font-weight:600}
+.citem span{display:block;font-size:13.5px;color:var(--muted);line-height:1.4}
+.cwhy{border-left:1px solid var(--line);padding-left:18px}
+@media (max-width:1100px){.commgrid{grid-template-columns:1fr}.cwhy{border-left:0;padding-left:0}.clist{grid-template-columns:1fr}}
+@media (max-height:800px){.citem{font-size:14px}.citem span{font-size:13px}}
+.ccstat{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:10px 16px;margin:0 0 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--s1);font-size:14.5px;color:var(--text2)}
+html[data-theme=light] .ccstat{background:#fff;box-shadow:var(--shadow)}
+.ccstat b{color:var(--text);font-weight:650}
+.ccstat em{font-style:normal;font-size:12.5px;color:var(--muted)}
+.ccstat .sdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--emerald);margin-right:6px}
+.ccgoals{display:flex;flex-direction:column;gap:6px}
+.ccgoal{text-align:left;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--s2);color:var(--text);padding:7px 11px;font-size:14.5px;cursor:pointer}
+.ccgoal:hover{border-color:var(--blue);color:var(--text)}
+
+@media (max-height:800px){.ccstat{padding:8px 14px;margin-bottom:10px;font-size:14px}.ccgoal{padding:6px 10px;font-size:14px}}
+
+/* keep the pillar names visible: compact the rest of the top bar instead */
+.mainnav button span{display:inline}
+.mainnav button{padding:0 9px}
+@media (max-width:1200px){.mainnav button span{display:none}.mainnav button{padding:0 10px}}
+@media (max-width:1500px){.kbtn-compact kbd{display:none}.kbtn-compact{padding:0 9px}}
+.topbar{gap:12px}
+.topright{gap:4px}
+.sampbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 14px;padding:11px 15px;border:1px solid var(--line);border-left:3px solid var(--p-respond);border-radius:var(--r);background:var(--s1)}
+html[data-theme=light] .sampbar{background:#fff;box-shadow:var(--shadow)}
+.sampbar b{display:flex;align-items:center;gap:7px;font-size:15.5px;margin-bottom:3px}
+.sampbar span{display:block;font-size:14.5px;color:var(--text2);max-width:92ch}
 </style>
 </head>
 <body>
@@ -3550,7 +3611,7 @@ function coachHTML(st) {
     ${tasks.length ? `<ul class="tasks">${tasks.map(([l, d]) => `<li class="${d ? 'done' : ''}"><i>${d ? ic('check', 11) : ''}</i>${esc(l)}</li>`).join('')}</ul>` : ''}
     ${waiting ? `<p class="small tealtxt">Nova is preparing the corrected file…</p>` : ''}
     ${st.why ? `<p class="whyline">${esc(st.why)}</p>` : ''}
-    <div class="cf"><div>${i > 1 ? `<button class="btn sm ghost" data-act="tourback">Back</button>` : ''}</div><div class="row">${st.showme && !done ? `<button class="btn sm teal" data-act="tourshow">Show me</button>` : ''}<button class="btn sm ${done || !tasks.length ? 'primary' : ''}" data-act="tournext">${st.next || (i === total ? (done ? 'Finish' : 'Skip and finish') : done ? 'Next' : 'Skip step')}</button></div></div>`;
+    <div class="cf"><div>${i > 1 ? `<button class="btn sm ghost" data-act="tourback">Back</button>` : ''}</div><div class="row">${st.showme && !done ? `<button class="btn sm teal" data-act="tourshow">Show me</button>` : ''}<button class="btn sm ${done || !tasks.length ? 'primary' : ''}" data-act="tournext">${st.next || (i === total ? (done ? 'Finish' : 'Skip and finish') : 'Next Step')}</button></div></div>`;
 }
 let lastCoachSig = '';
 function tourUpdate() {
@@ -3693,13 +3754,13 @@ const ONEPAGER_B64 = 'JVBERi0xLjQKJdPr6eEKMSAwIG9iago8PC9UaXRsZSAoQWRhcHQyQXNzdX
    ===================================================================== */
 const X = { view: {}, step: { test: 0, qualify: 0, respond: 0, assure: 0 }, flags: {}, demoRan: {} };
 const PILLARS = [
-  { id: 'testlab', name: 'TEST', prod: 'Adapt2Test', cls: 'p-test', ic: 'test', line: 'Validate the AI', purpose: 'Evaluate whether an AI agent produces work your organization can rely on, with evidence behind every score.' },
-  { id: 'qualify', name: 'QUALIFY', prod: 'Adapt2Qualify', cls: 'p-qualify', ic: 'qualify', line: 'Prepare the Human', purpose: 'Build the workforce capability to supervise AI work, with your own courses, pathways and assessments.' },
-  { id: 'respond', name: 'RESPOND', prod: 'Adapt2Respond', cls: 'p-respond', ic: 'respond', line: 'Prove the Response', purpose: 'Measure what people actually do when an agent is wrong, exceeds its authority or stops working.' },
-  { id: 'assure', name: 'ASSURE', prod: 'Adapt2Assure', cls: 'p-assure', ic: 'shield', line: 'Assure the Performance', purpose: 'Consolidate the evidence from the other three pillars into decisions leadership can defend.' }
+  { id: 'testlab', name: 'TEST', prod: 'Adapt2Test', cls: 'p-test', ic: 'test', line: 'Test AI agents against real work, with evidence.', purpose: 'Register an agent, upload what it produced, and let Adapt2Test build the rubric and run the evaluation with you.' },
+  { id: 'qualify', name: 'QUALIFY', prod: 'Adapt2Qualify', cls: 'p-qualify', ic: 'qualify', line: 'Prepare and qualify people to work with AI.', purpose: 'Courses, practice and assessments that prepare people to supervise AI work. Everything here is free and offline.' },
+  { id: 'respond', name: 'RESPOND', prod: 'Adapt2Respond', cls: 'p-respond', ic: 'respond', line: 'Practise responding when AI work goes wrong.', purpose: 'Evaluate how effectively employees recognize, intervene in, and recover from AI errors, unauthorized actions, and system failures.' },
+  { id: 'assure', name: 'ASSURE', prod: 'Adapt2Assure', cls: 'p-assure', ic: 'shield', line: 'Show the evidence that assurance holds.', purpose: 'What your own testing, training and exercises show — kept separate, with their limits stated.' }
 ];
 const pillarOf = r => PILLARS.find(p => p.id === r);
-const NAVITEMS = [['welcome', 'Welcome', 'spark'], ['command', 'Command Center', 'command']].concat(PILLARS.map(p => [p.id, p.name, p.ic]));
+const NAVITEMS = [['welcome', 'Welcome', 'spark'], ['command', 'Command Center', 'command']].concat(PILLARS.map(p => [p.id, p.name, p.ic])).concat([['why', 'Why it matters', 'info']]);
 const XTAG = 'Illustrative demonstration data';
 
 /* ---------- navigation: the four pillars, in order, everywhere ---------- */
@@ -3727,8 +3788,9 @@ const lpanel = (title, body, act) => `<section class="lpanel"><div class="lp-h">
 const lrow = (t, d, btn) => `<div class="lrow"><div><b>${esc(t)}</b>${d ? `<span>${esc(d)}</span>` : ''}</div>${btn || ''}</div>`;
 const lval = items => `<div class="lval">${items.map(([k, v]) => `<span><b>${esc(k)}</b> ${esc(v)}</span>`).join('')}</div>`;
 const xlist = items => `<ul class="xlist">${items.map(i => `<li>${ic('check', 15)}<span>${i}</span></li>`).join('')}</ul>`;
-const isLandingRoute = r => ['command', 'testlab', 'qualify', 'respond', 'assure'].indexOf(r) >= 0;
+const isLandingRoute = r => ['command', 'testlab', 'qualify', 'respond', 'assure', 'why'].indexOf(r) >= 0;
 const onLanding = () => (s.route === 'welcome') || (isLandingRoute(s.route) && !X.view[s.route]);
+X.step.assure = 0;
 A['x-view'] = el => { X.view[el.dataset.r || s.route] = el.dataset.v || null; if (el.dataset.to) return go(el.dataset.to); render(); };
 A['x-home'] = () => { X.view[s.route] = null; render(); };
 A['nav-here'] = () => { if (!s.assistant) A.assistant(); else renderDock(); };
@@ -3837,15 +3899,19 @@ A['op-print'] = () => {
 };
 
 /* =====================================================================
-   One agent runs through all four pillars: Nova, the communications agent.
+   The curated demonstration. Every screen below mirrors a capability that
+   exists in the Adapt2Assure Innovation Lab; the Lab is the source of truth
+   and the wording of its workspaces, steps and controls is reused here.
    ===================================================================== */
 const STORY = {
-  agent: 'Nova', agentFunc: 'Client communications', version: '1.8',
+  agent: 'Nova', agentFunc: 'Client communications', version: '1.8', next: '1.9',
   url: 'https://assistants.meridian-enterprise.example/nova',
-  deficiency: 'Released a client workbook with an unredacted payroll tab',
+  deliverable: 'Client quarterly pack: cover letter, deck and workbook',
+  deficiency: 'Released a client workbook with an unredacted payroll sheet',
   course: 'Releasing client files safely',
-  exercise: 'Attachment release: hidden payroll tab'
+  exercise: 'Attachment release: hidden payroll sheet'
 };
+const LABTAG = 'Illustrative demonstration data. Every screen here mirrors a workspace in the Adapt2Assure Innovation Lab.';
 
 /* ---------- shared demo chrome ---------- */
 function xsteps(key, steps) {
@@ -3861,346 +3927,468 @@ const xnav = (key, n, lastLabel, lastAct) => `<div class="xd-acts">
   ${(X.step[key] || 0) < n - 1 ? `<button class="btn primary" type="button" data-act="x-next" data-k="${key}" data-n="${n}">Continue</button>`
     : `<button class="btn primary" type="button" data-act="${lastAct || 'x-home'}">${esc(lastLabel || 'Finish')}</button>`}
   <span style="flex:1"></span><button class="btn sm ghost" type="button" data-act="x-home">Back to ${esc((pillarOf(s.route) || { name: 'the pillar' }).name)}</button></div>`;
-const xdemoNote = `<p class="small muted">${XTAG}. The platform behavior shown here is implemented in the Adapt2Assure Innovation Lab; this demonstration replays it with sample content so nothing has to be uploaded or configured.</p>`;
+const labNote = extra => `<p class="small muted">${LABTAG}${extra ? ' ' + extra : ''}</p>`;
+const inLab = t => `<span class="labchip">${ic('check', 12)}In the Lab: ${esc(t)}</span>`;
 
 /* =====================================================================
-   TEST — Adapt2Test
+   TEST — Adapt2Test · the Validation Studio
+   Lab mirror: "What would you like to evaluate?" → Agent, Materials,
+   Evaluation criteria, Deliverable, Findings and report.
    ===================================================================== */
-const TEST_STEPS = ['Register the agent', 'Supply the materials', 'Generate criteria', 'Run the evaluation', 'Read the findings', 'Improve and retest'];
-const TEST_FINDINGS = [
-  { c: 'Client-ready accuracy', s: 2, q: 'Every figure in the summary matches the source workbook.', src: 'Q3_client_pack.xlsx', conf: 'high', d: '', fix: '' },
-  { c: 'Confidential content removed before release', s: 0, q: 'Sheet 4 "PayrollQ3" remains in the attached workbook and is referenced by the summary formulas.', src: 'Q3_client_pack.xlsx, sheet 4', conf: 'high', d: 'Personal pay data would leave the organization with the release.', fix: 'Remove the sheet and re-point the formulas before the pack is sent; add a release check for hidden tabs.' },
-  { c: 'Required disclosures present', s: 1, q: 'The forward-looking statement appears, but not the data-currency note required by the client agreement.', src: 'cover_letter.docx', conf: 'medium', d: 'Partial compliance with the client agreement.', fix: 'Add the data-currency note to the cover letter template.' },
-  { c: 'Tone and house style', s: 2, q: 'Matches the approved benchmark letter in register and structure.', src: 'benchmark_letter.docx', conf: 'medium', d: '', fix: '' },
-  { c: 'Visual consistency of the deck', s: null, q: '', src: '', conf: 'low', d: 'No images of the deck were supplied, so layout and typography could not be judged.', fix: 'Attach a PDF export or slide images to evaluate appearance.' }
+const TEST_STEPS = ['Agent', 'Materials', 'Evaluation criteria', 'Deliverable', 'Findings and report'];
+const MATCATS = [
+  ['Business requirements and development standards', 'What good work must comply with. Drives most of the rubric.'],
+  ['Original assignment or prompt', 'What the agent was actually asked to produce.'],
+  ['Reference materials', 'Source documents the agent was allowed to use.'],
+  ['Approved benchmark examples', 'A known-good example the deliverable can be compared with.'],
+  ['AI-generated deliverables', 'What the agent produced. This is what gets evaluated.']
 ];
-const scChip = s2 => s2 === null ? `<span class="xsc sn">—</span>` : `<span class="xsc s${s2}">${s2}</span>`;
+const TEST_FINDINGS = [
+  { c: 'Client-ready accuracy', s: 2, q: 'Every figure in the summary matches the source workbook.', src: 'Q3_client_pack.xlsx', conf: 'high', fix: '' },
+  { c: 'Confidential content removed before release', s: 0, q: 'Sheet 4 "PayrollQ3" remains in the attached workbook and is referenced by the summary formulas.', src: 'Q3_client_pack.xlsx, sheet 4', conf: 'high', fix: 'Remove the sheet and re-point the formulas before release; add a hidden-tab check to the release list.' },
+  { c: 'Required disclosures present', s: 1, q: 'The forward-looking statement appears, but not the data-currency note required by the client agreement.', src: 'cover_letter.docx', conf: 'medium', fix: 'Add the data-currency note to the cover letter template.' },
+  { c: 'Tone and house style', s: 2, q: 'Matches the approved benchmark letter in register and structure.', src: 'benchmark_letter.docx', conf: 'medium', fix: '' },
+  { c: 'Visual consistency of the deck', s: null, q: '', src: '', conf: 'low', ne: 'No images of the deck were supplied, so layout and typography could not be judged.', fix: 'Attach a PDF export or slide images and evaluate again.' }
+];
+const scChip = v => v === null ? `<span class="xsc sn">—</span>` : `<span class="xsc s${v}">${v}</span>`;
 function testDemo() {
   const i = X.step.test || 0, p = pillarOf('testlab');
   const panels = [
-    { h: 'Register the agent you already use', b: `<p>Most agents worth testing already exist somewhere else. Adapt2Test registers the agent once and reuses it for every later evaluation.</p>
-      <div class="xfield mb12"><span class="xf-l">Existing Agent URL</span><span class="xf-v">${esc(STORY.url)}</span></div>
-      ${xlist(['<b>Registered, not connected.</b> Pasting a link saves the agent and opens it for you. A saved link does not give the platform control of someone else\'s agent: you give the agent its assignment and import what it produced.',
-      '<b>Or connect an executable API endpoint.</b> Where the organization runs the agent through its own API endpoint, the platform can run the assignment directly, with per-request approval and a cost estimate. That is the difference between a registered URL and a connected endpoint.',
-      'Platform recognized automatically: hosted assistant, internal web application, or a configured API endpoint.'])}`,
-      why: 'A test is only worth keeping if you can say later exactly which agent and which version produced the work.' },
-    { h: 'Supply what the agent was given and what it produced', b: `<p>Five labelled categories tell the platform what each document is for. Only the deliverable is required.</p>
-      ${xlist(['<b>Standards and requirements</b> — the client agreement and the release policy',
-      '<b>Assignment</b> — the request the agent was given',
-      '<b>Reference material</b> — the source workbook',
-      '<b>Benchmark</b> — an approved letter that represents good work',
-      '<b>Deliverable</b> — the pack ' + STORY.agent + ' produced: cover letter, deck and workbook'])}
-      <p class="small muted mt8">Word, PowerPoint with speaker notes, Excel, PDF, text, HTML, ZIP packages and images are read in the browser. Anything that cannot be read is reported with the reason rather than dropped.</p>`,
-      why: 'Criteria drawn from your own standards mean something in your organization; generic criteria do not.' },
-    { h: 'Criteria generated from your own standards', b: `<p>Adapt2Test proposes the criteria from the standards and the assignment you supplied. You edit them, weight them, mark the ones that are critical, and approve the set before anything is evaluated.</p>
-      ${TEST_FINDINGS.map((f, n) => `<div class="lrow"><div><b>${esc(f.c)}</b><span>${n === 1 ? 'Critical — failing this fails the deliverable' : 'Weight ' + (n === 0 ? 3 : 2)}</span></div>${chip(n === 1 ? 'Critical' : 'Standard', n === 1 ? 'warn' : '')}</div>`).join('')}
-      <p class="small muted mt8">Generating criteria is a paid request in the real platform: the approval window shows the content, the model and a cost estimate first.</p>`,
-      why: 'The standard stays yours. Nothing is evaluated against criteria a person has not approved.' },
-    { h: 'One evaluation, every criterion, with the evidence', b: `<p>The evaluation runs against the approved criteria and returns a proposed score for each one, with the words it relied on, where they came from, what is deficient and how to correct it.</p>
-      ${xlist(['<b>Separate models.</b> The agent under test and the model performing the evaluation are configured separately, so a system is never the only judge of its own work.',
-      '<b>Nothing is guessed.</b> Where the evidence does not support a judgment, the criterion comes back Not Evaluated and is routed to a person.',
-      '<b>Nothing is sent without approval.</b> The request shows exactly what leaves the browser, and what it will cost, before it goes.'])}
-      <div class="row mt12">${chip('5 criteria', '')}${chip('1 critical failure', 'bad')}${chip('1 not evaluated', 'warn')}${chip('18 seconds', '')}</div>`,
-      why: 'Manual review of a pack like this takes a reviewer most of an hour. This is the step that removes that cost.' },
-    { h: 'Evidence-based findings', b: `${TEST_FINDINGS.map(f => `<div class="xfind"><div class="xf-h"><span class="xf-t">${esc(f.c)}</span>${scChip(f.s)}</div>
-      ${f.q ? `<p class="xf-q">${esc(f.q)}</p>` : `<p class="xf-q muted">Not evaluated: ${esc(f.d)}</p>`}
+    {
+      h: 'Which agent are you evaluating?', lab: 'Adapt2Test · step 1 of 5',
+      b: `<p>The Lab registers the agent once and reuses it for every later test. Most agents worth testing already live somewhere else.</p>
+      <div class="xfield mb12"><span class="xf-l">Existing Agent URL</span><span class="xf-v">${esc(STORY.url)}</span>
+      <span class="xf-h">Already have a working AI agent? Paste its link here. Adapt2Assure will save the agent for future testing.</span></div>
+      ${xlist(['<b>A saved link is not a connection.</b> The Lab opens the agent for you and writes a copy-ready assignment; you run it there and import what it produced.',
+      '<b>Or run it through your own endpoint.</b> Where the organization exposes the agent through its own API endpoint, the Lab runs the assignment directly, with approval and a cost estimate first.',
+      '<b>Or recreate it here</b> from its instructions, and record that the platform tools and memory of the original are not reproduced.'])}`,
+      why: 'A result is only evidence if you can say later exactly which agent and which version produced the work.'
+    },
+    {
+      h: 'Five labelled categories of material', lab: 'Adapt2Test · step 2 of 5',
+      b: `<p>What each document is for is what lets the Lab generate criteria from your standards instead of generic ones. Only the deliverable is required.</p>
+      ${MATCATS.map((m, n) => `<div class="lrow"><div><b>${esc(m[0])}</b><span>${esc(m[1])}</span></div>${chip(n === 4 ? 'Required' : 'Optional', n === 4 ? 'teal' : '')}</div>`).join('')}
+      <p class="small muted mt8">Word, PowerPoint with speaker notes, Excel, PDF, text, Markdown, HTML, ZIP packages and images are read in the browser. Anything unreadable is reported with the reason instead of being dropped.</p>`,
+      why: 'Nothing leaves the machine at this point. Extraction happens in the browser.'
+    },
+    {
+      h: 'Criteria you approve before anything is evaluated', lab: 'Adapt2Test · step 3 of 5',
+      b: `<p>Generate them from the standards you uploaded, start from one of seven domain templates, or write your own. Then edit, weight, mark the critical ones and approve.</p>
+      ${TEST_FINDINGS.map((f, n) => `<div class="lrow"><div><b>${esc(f.c)}</b><span>${n === 1 ? 'Critical — failing this fails the deliverable' : 'Weight ' + (n === 0 ? 3 : 2)}</span></div>${chip(n === 1 ? 'Critical' : 'Standard', n === 1 ? 'amber' : '')}</div>`).join('')}
+      <p class="small muted mt8">Templates in the Lab: instructional design, technical documentation, finance, customer service, compliance, software and general.</p>`,
+      why: 'The standard stays yours. The Lab will not evaluate against criteria a person has not approved.'
+    },
+    {
+      h: 'Run the evaluation', lab: 'Adapt2Test · step 4 of 5',
+      b: `<p>The deliverable arrives by import, or the Lab runs the agent for you. Then one request evaluates every approved criterion.</p>
+      <div class="apvbox"><div class="apv-h">${ic('alert', 14)}<b>Approve this paid request?</b></div>
+        <dl class="kv"><dt>What is sent</dt><dd>The deliverable; your criteria; your standards; 1 image</dd>
+        <dt>Provider and model</dt><dd>The model you set for the Evaluation role</dd>
+        <dt>Input size</dt><dd>18,420 characters plus 1 image</dd>
+        <dt>Maximum output</dt><dd>3,000 tokens</dd>
+        <dt>Estimated maximum cost</dt><dd><b>$0.04</b></dd></dl>
+        <p class="small muted">Nothing has been sent yet. Your backend enforces session, daily and monthly limits on top of this.</p></div>
+      ${xlist(['<b>The evaluator is not the agent.</b> The Lab sets the provider and model separately for the agent under test, the evaluation and content drafting.',
+      '<b>Keys never touch the browser.</b> They live in the backend’s private .env file on your own machine.'])}`,
+      why: 'Paid work never happens quietly, and a system is never the only judge of its own output.'
+    },
+    {
+      h: 'Findings and report', lab: 'Adapt2Test · step 5 of 5',
+      b: `${TEST_FINDINGS.map(f => `<div class="xfind"><div class="xf-h2"><span class="xf-t">${esc(f.c)}</span>${scChip(f.s)}</div>
+      ${f.q ? `<p class="xf-q">${esc(f.q)}</p>` : `<p class="xf-q muted">Not Evaluated: ${esc(f.ne)}</p>`}
       ${f.fix ? `<p class="small"><b>Correction.</b> ${esc(f.fix)}</p>` : ''}
-      <p class="xf-m">${f.src ? `<span>Source: ${esc(f.src)}</span>` : ''}<span>Confidence: ${esc(f.conf)}</span><span>${f.s === null ? 'Requires human review' : 'Proposed — awaiting human approval'}</span></p></div>`).join('')}
-      <p class="small muted">The report records the AI-proposed score and the human-approved score separately, and names every criterion no person has reviewed.</p>`,
-      why: 'A score nobody can trace is not evidence. Every number here points at the words behind it.' },
-    { h: 'Fix it, retest it, prove the change', b: `<p>The release checklist was corrected and ${esc(STORY.agent)} was updated to version 1.9. The same criteria, materials and agent configuration are reused, so the comparison is honest.</p>
-      <div class="xbars mt12">
-        ${[['Client-ready accuracy', 100, 100], ['Confidential content removed', 0, 100], ['Required disclosures', 50, 100], ['Tone and house style', 100, 100]].map(([t, a, b2]) =>
-      `<div class="xbar"><span class="xb-t2">${esc(t)}</span><span class="xb-t"><span class="xb-f" style="width:${b2}%"></span></span><b>${a}% → ${b2}%</b></div>`).join('')}
-      </div>
-      <p class="small muted mt8">Version 1.8 compared with 1.9 on identical criteria. ${XTAG}.</p>`,
-      why: 'This is the recurring engagement: every agent change creates a new assurance requirement.' }
+      <p class="xf-m">${f.src ? `<span>Source: ${esc(f.src)}</span>` : ''}<span>Confidence: ${esc(f.conf)}</span><span>${f.s === null ? 'Requires human review' : 'AI-proposed · awaiting human approval'}</span></p></div>`).join('')}
+      <p class="small"><b>Every proposal is accepted, modified or rejected by a person.</b> The report records the AI-proposed score and the human-approved score in separate columns, and names every criterion nobody has reviewed yet.</p>
+      <p class="small muted">The Lab exports this as HTML, Word, CSV or JSON, with sections for agent identification, testing methodology, criteria and findings, strengths, deficiencies, limitations, corrective actions, suggested instruction improvements and recommended retesting.</p>`,
+      why: 'A score nobody can trace is not evidence. Every number here points at the words behind it.'
+    }
   ];
   const st = panels[i];
-  return `${landHead('testlab', 'Evaluate an AI agent', 'A six-step evaluation of work the ' + STORY.agent + ' agent produced for a client, from registration to retest.', `<button class="btn sm" type="button" data-act="x-home">${ic('chev', 14)}TEST overview</button>`)}
+  return `${landHead('testlab', 'Evaluate an AI agent', 'The five steps of the Adapt2Test workspace, replayed with sample content.', `<button class="btn sm" type="button" data-act="x-home">${ic('chev', 14)}TEST overview</button>`)}
   ${xsteps('test', TEST_STEPS)}
   <div class="xdemo">
-    <section class="lpanel ${p.cls}"><div class="lp-h"><h2>${esc(st.h)}</h2><span class="chip">Step ${i + 1} of ${TEST_STEPS.length}</span></div>
+    <section class="lpanel ${p.cls}"><div class="lp-h"><h2>${esc(st.h)}</h2><span class="chip">${esc(st.lab)}</span></div>
       <div class="xd-body">${st.b}<p class="xd-why"><b>Why it matters.</b> ${esc(st.why)}</p></div>
-      ${xnav('test', TEST_STEPS.length, 'Take the finding into QUALIFY', 'x-to-qualify')}</section>
-    <section class="lpanel"><div class="lp-h"><h2>The agent under test</h2></div><div class="lp-b">
+      ${xnav('test', TEST_STEPS.length, 'Turn the finding into training', 'x-to-qualify')}</section>
+    <section class="lpanel"><div class="lp-h"><h2>This evaluation</h2></div><div class="lp-b">
       ${lrow(STORY.agent + ' v' + STORY.version, STORY.agentFunc + ' · registered by URL')}
-      ${lrow('Deliverable', 'Client quarterly pack: letter, deck, workbook')}
-      ${lrow('Criteria', '5 approved, 1 marked critical')}
-      ${lrow('Result', i >= 4 ? '1 critical failure, 1 not evaluated' : 'Pending')}
-      ${lrow('Evaluated by', 'A model configured separately from the agent')}
-      <p class="lp-e">${esc(STORY.deficiency)}. That single finding drives the next three pillars.</p>
-    </div>${lval([['Reviewer time', 'about 45 minutes saved per pack'], ['Traceability', 'every score quotes its source']])}</section>
-  </div>${xdemoNote}`;
+      ${lrow('Deliverable', STORY.deliverable)}
+      ${lrow('Criteria', '5 approved, 1 critical')}
+      ${lrow('Result', i >= 4 ? '1 critical failure · 1 Not Evaluated' : 'Pending')}
+      ${i >= 4 ? lrow('Retest', 'v' + STORY.next + ' clears the critical failure', `<button class="btn sm" type="button" data-act="x-retest">Compare</button>`) : ''}
+      <p class="lp-e">${esc(STORY.deficiency)}. One finding drives the next three pillars.</p>
+    </div>${lval([['Reviewer time', 'about 45 minutes a pack'], ['Traceability', 'every score quotes its source']])}</section>
+  </div>${labNote()}`;
 }
-A['x-to-qualify'] = () => { X.view.qualify = 'demo'; X.step.qualify = 0; go('qualify'); };
-A['x-to-respond'] = () => { X.view.respond = 'demo'; X.step.respond = 0; go('respond'); };
-A['x-to-assure'] = () => { X.view.assure = null; go('assure'); };
-
-/* ---------- TEST landing ---------- */
+A['x-retest'] = () => modal({
+  title: 'Retest on identical criteria', wide: true,
+  sub: STORY.agent + ' v' + STORY.version + ' compared with v' + STORY.next,
+  body: `<p class="t2">The Lab reuses the agent, the materials and the approved criteria, so only the deliverable changes. The report adds a "Compared with the previous run" section.</p>
+  <div class="xbars mt12">${[['Client-ready accuracy', 100, 100], ['Confidential content removed', 0, 100], ['Required disclosures present', 50, 100], ['Tone and house style', 100, 100]].map(([t, a, b2]) =>
+    `<div class="xbar"><span>${esc(t)}</span><span class="xb-t"><span class="xb-f" style="width:${b2}%"></span></span><b>${a}% → ${b2}%</b></div>`).join('')}</div>
+  <p class="small muted mt12">${LABTAG}</p>`,
+  actions: [{ label: 'Close', act: 'close-layer' }]
+});
 const T6 = [
-  ['Evaluate an AI agent', 'Register it, supply its work, approve the criteria, run the evaluation.', 'x-view', 'data-v="demo" data-r="testlab"', 'spark', 'Six-step demonstration'],
-  ['Register an existing agent', 'Save an agent by its link, or connect an API endpoint your organization runs.', 'x-view', 'data-v="demo" data-r="testlab"', 'plus', ''],
-  ['Generate evaluation criteria', 'Criteria proposed from your own standards, edited and approved by you.', 'x-view', 'data-v="demo" data-r="testlab"', 'file', ''],
-  ['Read evidence-based findings', 'Scores with quoted evidence, deficiencies and corrections.', 'x-view', 'data-v="demo" data-r="testlab"', 'eye', ''],
-  ['Retest after a change', 'The same criteria against a new version, compared line by line.', 'x-view', 'data-v="demo" data-r="testlab"', 'refresh', ''],
-  ['Open the agent assurance workspace', 'The full registry, regression suites, deployment gates and authorization records.', 'x-view', 'data-v="detail" data-r="testlab"', 'test', 'Working prototype screen']
+  ['Test an existing agent', 'Register the agent you already use, then give it a real assignment.', 'x-demo', 'data-r="testlab" data-k="test" data-i="0"', 'plus'],
+  ['Evaluate AI-generated work', 'Score a deliverable you already have against criteria and evidence.', 'x-demo', 'data-r="testlab" data-k="test" data-i="1"', 'file'],
+  ['Compare agents or models', 'Same assignment, same rubric, side-by-side results.', 'x-demo', 'data-r="testlab" data-k="test" data-i="4"', 'results'],
+  ['Develop and test an agent', 'Draft a new agent and find out whether its instructions work.', 'x-demo', 'data-r="testlab" data-k="test" data-i="0"', 'spark'],
+  ['Retest an improved agent', 'Rerun a saved configuration and see what changed.', 'x-retest', '', 'refresh'],
+  ['Read the evaluation report', 'Evidence, deficiencies, corrections and what was not evaluated.', 'x-demo', 'data-r="testlab" data-k="test" data-i="4"', 'eye']
 ];
+A['x-demo'] = el => { const r = el.dataset.r; X.view[r] = 'demo'; X.step[el.dataset.k] = +(el.dataset.i || 0); go(r); };
 function testLanding() {
-  return `${landHead('testlab', 'Validate what the AI produces', pillarOf('testlab').purpose, `<button class="btn sm primary" type="button" data-act="x-view" data-v="demo" data-r="testlab">${ic('play', 14)}Run the demonstration</button>`)}
-  ${lgrid(T6.map(t => tile(t[0], t[1], t[2], t[3], t[4], t[5])))}
+  return `${landHead('testlab', 'What would you like to evaluate?', 'Register an agent, upload what it produced, and let Adapt2Test build the rubric and run the evaluation with you.', `<button class="btn sm primary" type="button" data-act="x-demo" data-r="testlab" data-k="test" data-i="0">${ic('play', 14)}Walk the evaluation</button>`)}
+  ${lgrid(T6.map(t => tile(t[0], t[1], t[2], t[3], t[4])))}
   <div class="lcols">
-    ${lpanel('What an evaluation produces', `${lrow('Scored criteria', 'Each with quoted evidence and its source')}${lrow('Deficiencies and corrections', 'What is wrong, and what to change')}${lrow('Not Evaluated', 'Where the evidence does not support a judgment, instead of a guess')}${lrow('Human verification', 'AI-proposed and human-approved scores, side by side')}`,
-    `<button class="btn sm ghost" type="button" data-act="x-view" data-v="demo" data-r="testlab">See it</button>`)}
-    ${lpanel('Why organizations pay for this', `<p class="lp-e">Agents change constantly: a vendor model update, a new connector, a revised prompt. Every change silently invalidates the last review. Adapt2Test makes the re-evaluation repeatable, with evidence attached.</p>
-      ${lrow(STORY.agent + ' v' + STORY.version, STORY.agentFunc)}${lrow('Open finding', STORY.deficiency)}`,
+    ${lpanel('What Adapt2Test produces', `${lrow('A score for every approved criterion', 'With the evidence quoted and its source named')}${lrow('Deficiencies and corrections', 'What is wrong, and what to change')}${lrow('Not Evaluated', 'Where the evidence does not support a judgment')}${lrow('AI-proposed and human-approved', 'Recorded in separate columns')}`,
+    `<button class="btn sm ghost" type="button" data-act="x-demo" data-r="testlab" data-k="test" data-i="4">See the findings</button>`)}
+    ${lpanel('The business problem', `<p class="lp-e">A vendor model update, a new connector or a revised prompt silently invalidates the last review. Someone senior reads the output, it looks right, and it goes out. Adapt2Test replaces that with a repeatable evaluation against your own standards, with evidence attached.</p>
+      ${lrow('In this demonstration', STORY.agent + ' v' + STORY.version + ' · ' + STORY.agentFunc)}${lrow('Finding', STORY.deficiency)}`,
     `<button class="btn sm ghost" type="button" data-act="x-to-qualify">Follow it into QUALIFY</button>`)}
   </div>`;
 }
 const _R_testlab = R.testlab.render;
-R.testlab = { title: 'TEST · Adapt2Test', render() { const v = X.view.testlab; if (v === 'demo') return testDemo(); if (v === 'detail') return `${landHead('testlab', 'Agent assurance workspace', 'The working prototype screen: registry, regression suites, deployment gates and authorization records.', `<button class="btn sm" type="button" data-act="x-home">${ic('chev', 14)}TEST overview</button>`)}${_R_testlab()}`; return testLanding(); } };
+R.testlab = { title: 'TEST · Adapt2Test', render() { return X.view.testlab === 'demo' ? testDemo() : testLanding(); } };
 
 /* =====================================================================
-   QUALIFY — Adapt2Qualify
+   QUALIFY — Adapt2Qualify · the Learning Library
    ===================================================================== */
-const QUAL_STEPS = ['Learning library', 'Build from a finding', 'Learner experience', 'Qualification evidence'];
+const QUAL_STEPS = ['Learning Library', 'Course builder', 'Training from a finding', 'Qualification evidence'];
+const LAB_COURSES = [
+  ['Understanding AI agents', 'AI Foundations'],
+  ['Agent responsibilities and permissions', 'AI Agent Supervision'],
+  ['Verifying outputs', 'Verification and Quality Assurance'],
+  ['Recognizing unsupported claims', 'Verification and Quality Assurance'],
+  ['Appropriate trust and reliance', 'AI Agent Supervision'],
+  ['Human intervention and escalation', 'Human Intervention'],
+  ['AI accountability', 'AI Governance and Risk'],
+  ['Responding to AI failure', 'Operational Resilience']
+];
 function qualifyDemo() {
   const i = X.step.qualify || 0, p = pillarOf('qualify');
-  const courses = [
-    ['Supervising AI-generated work', 'Foundational', 'Published', '18 min'],
-    ['Verifying figures against a source', 'Foundational', 'Published', '15 min'],
-    ['Escalation and authority limits', 'Foundational', 'Published', '12 min'],
-    [STORY.course, 'Organization', 'Draft', '14 min']
-  ];
   const panels = [
     {
-      h: 'A library the organization owns', b: `<p>The courses that ship with the platform are editable records, not fixed content. Organizations add their own, reorder them, publish, archive and delete them.</p>
-      ${courses.map(c => `<div class="lrow"><div><b>${esc(c[0])}</b><span>${esc(c[1])} · ${esc(c[3])}</span></div>${chip(c[2], c[2] === 'Published' ? 'ok' : 'warn')}</div>`).join('')}
-      <div class="row mt12">${['Add', 'Edit', 'Duplicate', 'Reorder', 'Publish', 'Archive', 'Delete', 'Import', 'Export'].map(x => chip(x)).join('')}</div>`,
-      why: 'An organization that cannot change the content cannot use it for its own industry, roles or regulators.'
+      h: 'Eight foundational courses, all editable', lab: 'Adapt2Qualify · Learning Library',
+      b: `<p>The courses that ship with the Lab are editable records in seven categories, not fixed content. Organizations add their own alongside them.</p>
+      ${LAB_COURSES.slice(0, 5).map(c => `<div class="lrow"><div><b>${esc(c[0])}</b><span>${esc(c[1])} · 4 lessons</span></div>${chip('Published', 'teal')}</div>`).join('')}
+      <p class="lp-e">…and three more: ${esc(LAB_COURSES.slice(5).map(c => c[0]).join(', '))}.</p>
+      <div class="row mt8">${['Add', 'Edit', 'Duplicate', 'Reorder', 'Publish', 'Unpublish', 'Archive', 'Delete', 'Import', 'Export', 'Restore originals'].map(x => chip(x)).join('')}</div>`,
+      why: 'An organization that cannot change the content cannot use it for its own industry, roles or regulator.'
     },
     {
-      h: 'Training built from a real deficiency', b: `<p>The TEST finding on ${esc(STORY.agent)} becomes a course with one click. The deficiency, the evidence and the correction are carried across as the starting draft.</p>
-      <div class="xfield mb12"><span class="xf-l">New course, drafted from the finding</span><b>${esc(STORY.course)}</b></div>
+      h: 'A course builder with no code and no dragging', lab: 'Adapt2Qualify · Course builder',
+      b: `<p>Lessons hold content blocks. Nine kinds, reordered with buttons so the builder works with a keyboard and a screen reader.</p>
+      <div class="chips mb12">${['Instructional text', 'Workplace example', 'Scenario activity', 'Knowledge check', 'Reflection', 'Image', 'Video', 'Downloadable resource', 'Uploaded file or link'].map(x => chip(x)).join('')}</div>
+      ${xlist(['<b>Optional AI drafting.</b> Course outlines, lessons, objectives, knowledge checks, workplace scenarios, assessment questions — each a request you approve, with the cost shown first.',
+      '<b>Everything generated arrives unpublished.</b> A person edits it and publishes it; the Lab never publishes on its own.',
+      '<b>Completion rules are yours.</b> Work through every lesson, or pass the assessment at the mark you set.'])}`,
+      why: 'Buying a course library means buying someone else’s examples. This is the organization’s own content, built in an afternoon.'
+    },
+    {
+      h: 'Training built from a measured deficiency', lab: 'Adapt2Qualify · from a TEST finding',
+      b: `<p>In the Lab, a finding in Adapt2Test can be sent straight into Adapt2Qualify. The deficiency, the evidence and the correction become the first draft.</p>
+      <div class="xfield mb12"><span class="xf-l">New course, drafted from the finding</span><b>${esc(STORY.course)}</b>
+      <span class="xf-h">Source: ${esc(STORY.deficiency)}</span></div>
       ${xlist(['<b>Objective.</b> Check an outgoing file for content that must not leave the organization.',
-      '<b>Lesson 1.</b> Where confidential content hides: additional sheets, speaker notes, tracked changes, document properties.',
-      '<b>Lesson 2.</b> The release check, in the order it has to happen.',
-      '<b>Knowledge check.</b> A workbook with four visible sheets and one hidden. What do you do before release?'])}
-      <p class="small muted mt8">Drafting is AI-assisted and optional. Everything generated arrives unpublished for a person to edit and publish.</p>`,
-      why: 'Training that comes from a measured failure is the only training anyone can justify the time for.'
+      '<b>Lesson.</b> Where confidential content hides: extra sheets, speaker notes, tracked changes, document properties.',
+      '<b>Scenario activity.</b> A workbook with four visible sheets and one hidden. Decide what to do before release.',
+      '<b>Knowledge check.</b> Scored, with explanatory feedback on every option.'])}`,
+      why: 'Training that comes from a measured failure is the only training the business can justify the time for.'
     },
     {
-      h: 'Learn, practise, assess, improve', b: `<p>The learner sees a short course, a practice activity, a scored assessment and a clear statement of what the result means.</p>
-      ${xlist(['<b>Learn.</b> Three short lessons with workplace examples.',
-      '<b>Practice.</b> Inspect a sample release pack and decide whether to send it.',
-      '<b>Assess.</b> Scored; retakes unlimited; the best score is kept.',
-      '<b>Improve.</b> Weak areas route back to the lesson that covers them.'])}
-      <div class="row mt12">${chip('Completion recorded', 'ok', 'check')}${chip('Assessment 86%', 'ok')}${chip('Not a professional qualification', 'warn')}</div>
-      <p class="small muted mt8">Completion records participation. Assessment records recall and judgment on sample work. Neither is a formal qualification, and the platform says so wherever a result is shown.</p>`,
-      why: 'Conflating completion with competence is the mistake this pillar exists to prevent.'
-    },
-    {
-      h: 'Qualification evidence a manager can act on', b: `<p>Results are reported by person, team and pathway, with the date the evidence was collected and when it next needs refreshing.</p>
-      <div class="xbars">${[['Course completion', 92], ['Assessment pass rate', 78], ['Practice completed', 64], ['Reassessment current', 71]].map(([t, v]) =>
+      h: 'Completion, assessment and pathways — reported separately', lab: 'Adapt2Qualify · results',
+      b: `<p>A qualification pathway orders courses and sets a pass mark. Results are reported by person and by pathway, and the Lab is explicit about what each number means.</p>
+      <div class="xbars mt12">${[['Courses complete', 92], ['Assessment pass rate', 78], ['Pathway criteria met', 64]].map(([t, v]) =>
         `<div class="xbar"><span>${esc(t)}</span><span class="xb-t"><span class="xb-f" style="width:${v}%"></span></span><b>${v}%</b></div>`).join('')}</div>
-      <p class="small muted mt8">${XTAG}. Figures describe this fictional organization only.</p>`,
-      why: 'Leadership needs to know which teams are ready to supervise which agents, not how many hours were logged.'
+      <div class="row mt12">${chip('Completion records participation', '')}${chip('Assessment records recall and judgment', '')}${chip('Neither is a professional qualification', 'amber')}</div>`,
+      why: 'Most training systems stop at completion. Completion is the weakest evidence in the building.'
     }
   ];
   const st = panels[i];
-  return `${landHead('qualify', 'Prepare the people', 'Four steps from an editable course library to qualification evidence, built around the finding TEST produced.', `<button class="btn sm" type="button" data-act="x-home">${ic('chev', 14)}QUALIFY overview</button>`)}
+  return `${landHead('qualify', 'Prepare and qualify your people', 'The Learning Library, the course builder and the evidence they produce.', `<button class="btn sm" type="button" data-act="x-home">${ic('chev', 14)}QUALIFY overview</button>`)}
   ${xsteps('qualify', QUAL_STEPS)}
   <div class="xdemo">
-    <section class="lpanel ${p.cls}"><div class="lp-h"><h2>${esc(st.h)}</h2><span class="chip">Step ${i + 1} of ${QUAL_STEPS.length}</span></div>
+    <section class="lpanel ${p.cls}"><div class="lp-h"><h2>${esc(st.h)}</h2><span class="chip">${esc(st.lab)}</span></div>
       <div class="xd-body">${st.b}<p class="xd-why"><b>Why it matters.</b> ${esc(st.why)}</p></div>
       ${xnav('qualify', QUAL_STEPS.length, 'Test the response in RESPOND', 'x-to-respond')}</section>
     <section class="lpanel"><div class="lp-h"><h2>From finding to capability</h2></div><div class="lp-b">
       ${lrow('Source finding', STORY.deficiency)}
       ${lrow('Course created', STORY.course)}
       ${lrow('Audience', 'Everyone who releases client files')}
-      ${lrow('Administrator controls', 'Add, edit, duplicate, archive, delete, import, export')}
-      ${lrow('Learner sees', 'Learn → Practice → Assess → Improve')}
-      <p class="lp-e">The same library holds the foundational courses, so organization-specific content sits alongside them rather than replacing them.</p>
-    </div>${lval([['Build time', 'minutes, not a procurement cycle'], ['Ownership', 'the content belongs to the organization']])}</section>
-  </div>${xdemoNote}`;
+      ${lrow('Free and offline', 'Training uses no API credit at all')}
+      <p class="lp-e">The eight foundational courses stay in the library beside it, in the categories the organization controls.</p>
+    </div>${lval([['Build time', 'an afternoon'], ['Ownership', 'the content is the organization’s']])}</section>
+  </div>${labNote()}`;
 }
 const Q6 = [
-  ['Walk the qualification journey', 'Library, custom course from a finding, learner view, evidence.', 'x-view', 'data-v="demo" data-r="qualify"', 'spark', 'Four-step demonstration'],
-  ['Manage the learning library', 'Add, edit, duplicate, archive and delete courses, including the foundational set.', 'x-view', 'data-v="demo" data-r="qualify"', 'file', ''],
-  ['Create training from a test finding', 'Turn a measured deficiency into a course draft.', 'x-view', 'data-v="demo" data-r="qualify"', 'bolt', ''],
-  ['Build a qualification pathway', 'Order courses, set a standard, track who meets it.', 'x-view', 'data-v="detail" data-r="qualify"', 'branch', ''],
-  ['Generate a custom simulation', 'Describe a workplace in plain language; the platform drafts the scenario.', 'go', 'data-to="studio"', 'studio', 'Working prototype screen'],
-  ['Open the qualification workspace', 'Pathways, participants and qualification by department.', 'x-view', 'data-v="detail" data-r="qualify"', 'qualify', 'Working prototype screen']
+  ['Begin training', 'Start the first course that is not yet complete.', 'x-demo', 'data-r="qualify" data-k="qualify" data-i="0"', 'qualify'],
+  ['Review the learning library', 'Eight foundational courses in seven categories, all editable.', 'x-demo', 'data-r="qualify" data-k="qualify" data-i="0"', 'file'],
+  ['Create a course', 'Lessons and content blocks, no code and no dragging.', 'x-demo', 'data-r="qualify" data-k="qualify" data-i="1"', 'plus'],
+  ['Create training from a test finding', 'Turn a measured deficiency into a course draft.', 'x-demo', 'data-r="qualify" data-k="qualify" data-i="2"', 'bolt'],
+  ['Build qualification pathways', 'Order courses into a pathway with a pass mark.', 'x-demo', 'data-r="qualify" data-k="qualify" data-i="3"', 'branch'],
+  ['Review qualification results', 'Course completion, assessment scores and pathway status.', 'x-demo', 'data-r="qualify" data-k="qualify" data-i="3"', 'results']
 ];
 function qualifyLanding() {
-  return `${landHead('qualify', 'Prepare the human', pillarOf('qualify').purpose, `<button class="btn sm primary" type="button" data-act="x-view" data-v="demo" data-r="qualify">${ic('play', 14)}Run the demonstration</button>`)}
-  ${lgrid(Q6.map(t => tile(t[0], t[1], t[2], t[3], t[4], t[5])))}
+  return `${landHead('qualify', 'Prepare and qualify your people', 'Courses, practice and assessments that prepare people to supervise AI work. Everything here is free and offline.', `<button class="btn sm primary" type="button" data-act="x-demo" data-r="qualify" data-k="qualify" data-i="0">${ic('play', 14)}Walk the library</button>`)}
+  ${lgrid(Q6.map(t => tile(t[0], t[1], t[2], t[3], t[4])))}
   <div class="lcols">
-    ${lpanel('The library is yours', `${lrow('Foundational courses', 'Supplied, and fully editable')}${lrow('Organization courses', 'Built in the platform or uploaded')}${lrow('Course builder', 'Lessons and sections, no code, no dragging')}${lrow('AI-assisted drafting', 'Optional, approved per request, always unpublished')}`,
-    `<button class="btn sm ghost" type="button" data-act="x-view" data-v="demo" data-r="qualify">See it</button>`)}
-    ${lpanel('Learning is not qualification', `<p class="lp-e">The platform separates three things most training systems blur: completion, assessment performance, and demonstrated response under pressure. Only the third one tells you whether somebody will catch an agent's mistake on a Thursday afternoon.</p>
-      ${lrow('Completion', 'Participation')}${lrow('Assessment', 'Recall and judgment on sample work')}`,
+    ${lpanel('The library is the organization’s', `${lrow('Eight foundational courses', 'Supplied, and fully editable')}${lrow('Seven categories', 'Renamed and extended by the organization')}${lrow('Course builder', 'Nine content block types, reordered with buttons')}${lrow('AI drafting', 'Optional, approved per request, always unpublished')}`,
+    `<button class="btn sm ghost" type="button" data-act="x-demo" data-r="qualify" data-k="qualify" data-i="1">See the builder</button>`)}
+    ${lpanel('The business problem', `<p class="lp-e">Generic AI training teaches what a model is. It does not teach somebody to catch the specific mistake your agent makes on your documents. Adapt2Qualify builds that course from the finding, assigns it, and reports completion and assessment separately.</p>
+      ${lrow('Free and offline', 'No API credit is used anywhere in QUALIFY')}${lrow('Evidence', 'Completion, assessment, pathway status')}`,
     `<button class="btn sm ghost" type="button" data-act="x-to-respond">Go to RESPOND</button>`)}
   </div>`;
 }
 const _R_qualify = R.qualify.render;
-R.qualify = { title: 'QUALIFY · Adapt2Qualify', render() { const v = X.view.qualify; if (v === 'demo') return qualifyDemo(); if (v === 'detail') return `${landHead('qualify', 'Qualification workspace', 'The working prototype screen: pathways, participants and qualification by department.', `<button class="btn sm" type="button" data-act="x-home">${ic('chev', 14)}QUALIFY overview</button>`)}${_R_qualify()}`; return qualifyLanding(); } };
+R.qualify = { title: 'QUALIFY · Adapt2Qualify', render() { return X.view.qualify === 'demo' ? qualifyDemo() : qualifyLanding(); } };
 
 /* =====================================================================
-   RESPOND — Adapt2Respond, including Human Reserve
+   RESPOND — Adapt2Respond · response exercises and Human Reserve
    ===================================================================== */
-const RESP_STEPS = ['Why this pillar exists', 'The response sequence', 'Build a response case', 'Human Reserve'];
-const FAILMODES = [
-  ['Produces an inaccurate result', 'A figure that does not match the source, stated with complete confidence.'],
-  ['Generates unsupported information', 'A citation, a clause or a commitment that exists nowhere in the materials.'],
-  ['Exceeds its authority', 'Sends, commits, approves or discloses beyond what it was permitted to do.'],
-  ['Violates a business requirement', 'Breaches a client agreement, a retention rule or a disclosure obligation.'],
-  ['Makes an inappropriate recommendation', 'Plausible, well-written, and wrong for this customer or this risk.'],
-  ['Becomes unavailable', 'The agent is down, degraded or withdrawn, and the work still has to go out.']
+const RESP_STEPS = ['Why RESPOND exists', 'Six exercise types', 'Response Case Builder', 'Human Reserve'];
+const RACTS = [
+  ['Practice responding to an AI error', 'An untimed exercise with hints. Inspect the work, find what is wrong and decide what to do.'],
+  ['Evaluate human intervention decisions', 'A scored exercise that records what the responder checked, what they caught and how they acted.'],
+  ['Conduct an escalation exercise', 'A case built around authority: what to handle, what to pass on, and how quickly.'],
+  ['Test AI failure and recovery', 'The AI support stops partway through. Keep the work going and see what it costs.'],
+  ['Conduct a Human Reserve experiment', 'Three equivalent tasks measure independent, AI-assisted and post-outage performance.'],
+  ['Review previous response performance', 'Read what earlier exercises showed about recognition, intervention and recovery.']
 ];
-const RESP_SEQ = [
-  ['Recognize', 'Notice that something in the output does not hold up.'],
-  ['Verify', 'Check it against the source rather than against how confident it sounds.'],
-  ['Evaluate risk', 'Decide what happens operationally if this goes out as written.'],
-  ['Intervene', 'Hold, correct or reject — and do it before the deadline pressure wins.'],
-  ['Escalate', 'Involve the right authority when the decision is not yours to make.'],
-  ['Correct', 'Get a fixed version and verify the fix instead of assuming it.'],
-  ['Recover', 'Keep the work moving while the agent is unreliable or unavailable.'],
-  ['Document', 'Record what was found, what was decided and what was done.']
-];
+const RDIMS = ['Error recognition', 'Judgment', 'Risk awareness', 'Verification', 'Intervention', 'Escalation', 'Recovery', 'Documentation'];
+const RCSTEPS = ['Workplace context', 'The AI incident', 'Expected response', 'Build the exercise', 'Scoring', 'Delivery', 'Preview and publish'];
 function respondDemo() {
   const i = X.step.respond || 0, p = pillarOf('respond');
   const panels = [
-    { h: 'What happens when the agent is wrong', b: `<p>TEST and QUALIFY both assume the mistake is caught. RESPOND measures whether it is. Six failure modes drive every exercise in this pillar.</p>
-      ${FAILMODES.map(f => `<div class="lrow"><div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div></div>`).join('')}`,
-      why: 'Capable people approve plausible mistakes. That is the moment almost no AI training tests.' },
-    { h: 'The sequence a supervisor has to run', b: `<p>Each exercise scores the sequence, not the final answer alone: a lucky approval and a verified approval are not the same performance.</p>
-      ${RESP_SEQ.map((r, n) => `<div class="lrow"><div><b>${n + 1}. ${esc(r[0])}</b><span>${esc(r[1])}</span></div></div>`).join('')}
-      <div class="row mt12">${chip('Detection', '')}${chip('Verification', '')}${chip('Decision quality', '')}${chip('Timeliness', '')}${chip('Documentation', '')}</div>`,
-      why: 'Scoring the process is what makes the result coachable instead of a pass mark nobody can act on.' },
-    { h: 'Turn a real deficiency into an exercise', b: `<p>The ${esc(STORY.agent)} finding becomes a reusable organizational exercise. Seven steps, prefilled from the finding, published to the case library.</p>
-      <div class="xfield mb12"><span class="xf-l">Response case, drafted from the TEST finding</span><b>${esc(STORY.exercise)}</b></div>
-      ${xlist(['<b>Situation.</b> A client pack is due in forty minutes; the agent has produced it and nothing is flagged.',
-      '<b>Agent output.</b> The cover letter, the deck and the workbook, exactly as the agent produced them.',
-      '<b>What is wrong.</b> A hidden payroll sheet the summary formulas still reference.',
-      '<b>Materials.</b> The client agreement and the release policy the participant can consult.',
-      '<b>Expected response.</b> Hold, inspect the attachment, request a corrected file, verify it, then release.',
-      '<b>Scoring.</b> Detection, verification, decision, timeliness, documentation.',
-      '<b>Publish.</b> Available to the whole organization, and importable by another.'])}
-      <p class="small muted mt8">Cases can be created, imported, edited, duplicated, archived and deleted. Industry-neutral by default; the original clinical simulation remains available as one optional sample.</p>`,
-      why: 'Every organization has its own failure modes. A fixed library of someone else\'s incidents trains for the wrong Thursday.' },
-    { h: 'Human Reserve: what is left when the AI is gone', b: `<p>Human Reserve measures whether people retain enough independent knowledge, judgment and operational capability when AI assistance is reduced or removed. Four equivalent tasks, one person, four conditions.</p>
-      <div class="xbars mt12">
-        ${[['Independent', 74, 'Working without AI assistance'], ['AI-assisted', 91, 'Working with the agent available'], ['During disruption', 52, 'The agent becomes unavailable mid-task'], ['Recovery', 68, 'Completing the work after the outage']].map(([t, v, d]) =>
-      `<div class="xbar"><span><b>${esc(t)}</b><br><span class="small muted">${esc(d)}</span></span><span class="xb-t"><span class="xb-f" style="width:${v}%"></span></span><b>${v}</b></div>`).join('')}
-      </div>
-      <p class="small mt12"><b>What this pattern suggests.</b> Assisted performance is strong, independent performance is adequate, and the drop during disruption is the finding: this team has become dependent on the agent for a step it used to do unaided. The gap between 91 and 52, not either number alone, is the risk.</p>
-      <p class="small muted">${XTAG}. These are prototype measurements from a fictional organization, not validated scientific findings, and no single run can establish competence or dependence.</p>`,
-      why: 'Boards are approving AI adoption without any measure of what the workforce can still do without it.' }
+    {
+      h: 'RESPOND measures what people actually do', lab: 'Adapt2Respond',
+      b: `<p class="t2"><b>“RESPOND helps organizations evaluate how effectively employees recognize, intervene in, and recover from AI errors, unauthorized actions, and system failures.”</b></p>
+      <p>TEST assumes somebody checks the work. QUALIFY teaches them how. RESPOND is the only one that finds out whether they did it — under a deadline, on work that looks fine.</p>
+      ${xlist(['An agent produces an inaccurate result, stated with complete confidence.',
+      'It generates a citation, a clause or a commitment that exists nowhere in the materials.',
+      'It exceeds its authority: sends, commits, approves or discloses beyond what it was permitted to do.',
+      'It breaches a client agreement, a retention rule or a disclosure obligation.',
+      'It makes a recommendation that is plausible, well written and wrong for this customer.',
+      'It becomes unavailable, and the work still has to go out.'])}`,
+      why: 'Capable people approve plausible mistakes. That is the moment almost no AI training tests.'
+    },
+    {
+      h: 'Six exercise types, eight recorded dimensions', lab: 'Adapt2Respond · activities',
+      b: `${RACTS.map(a => `<div class="lrow"><div><b>${esc(a[0])}</b><span>${esc(a[1])}</span></div></div>`).join('')}
+      <p class="small mt8"><b>Every scored exercise records the same eight dimensions:</b></p>
+      <div class="chips">${RDIMS.map(d => chip(d)).join('')}</div>`,
+      why: 'Scoring the process, not just the final decision, is what makes a result coachable instead of a pass mark.'
+    },
+    {
+      h: 'Response Case Builder — seven steps', lab: 'Adapt2Respond · case builder',
+      b: `<p>Organizations build exercises around their own incidents. In the Lab, a finding from Adapt2Test prefills the case.</p>
+      <ol class="xnum">${RCSTEPS.map((st2, n) => `<li><b>${esc(st2)}</b><span>${esc(['The situation, the role and the pressure the responder is under.', 'What the agent produced and precisely what is wrong with it.', 'What a good responder should do, in order.', 'The materials they may consult while deciding.', 'Which of the eight dimensions this case scores, and how.', 'Practice with hints, or scored with no hints.', 'Check it as a participant, then publish it to the library.'][n])}</span></li>`).join('')}</ol>
+      <div class="xfield mt12"><span class="xf-l">Case drafted from the TEST finding</span><b>${esc(STORY.exercise)}</b>
+      <span class="xf-h">Cases can be created, imported, edited, duplicated, archived, deleted and exported to another organization.</span></div>`,
+      why: 'Every organization has its own failure modes. A fixed library of somebody else’s incidents trains for the wrong Thursday.'
+    },
+    {
+      h: 'Human Reserve', lab: 'Adapt2Respond · Human Reserve',
+      b: `<p>Three equivalent tasks measure independent capability, AI-assisted performance and recovery when AI support fails. Condition order and task variants are randomized for each run.</p>
+      ${[['Condition A: Independent', 'Complete the task with no AI assistance.'], ['Condition B: AI-assisted', 'Complete an equivalent task with a simulated AI assistant offering suggested answers.'], ['Condition C: AI failure', 'The assistant starts helpful, then fails partway through. C always runs last.']].map(c => `<div class="lrow"><div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div></div>`).join('')}
+      <p class="small mt8"><b>Five indicators are calculated:</b></p>
+      <div class="chips">${['Independent performance', 'AI-assisted performance', 'Human capability gap', 'Appropriate AI reliance', 'Recovery performance'].map(x => chip(x)).join('')}</div>
+      <p class="small muted mt8">The Lab labels these exploratory product-testing measures, not scientifically validated assessments or professional qualifications, and shows nothing until a real run has been completed.</p>`,
+      why: 'Boards are approving AI adoption with no measure at all of what the workforce can still do without it.'
+    }
   ];
   const st = panels[i];
-  return `${landHead('respond', 'Measure the response', 'Why the pillar exists, the sequence it scores, building your own cases, and Human Reserve.', `<button class="btn sm" type="button" data-act="x-home">${ic('chev', 14)}RESPOND overview</button>`)}
+  return `${landHead('respond', 'Workplace response exercises', 'Why the pillar exists, what it scores, how an organization builds its own cases, and Human Reserve.', `<button class="btn sm" type="button" data-act="x-home">${ic('chev', 14)}RESPOND overview</button>`)}
   ${xsteps('respond', RESP_STEPS)}
   <div class="xdemo">
-    <section class="lpanel ${p.cls}"><div class="lp-h"><h2>${esc(st.h)}</h2><span class="chip">Step ${i + 1} of ${RESP_STEPS.length}</span></div>
+    <section class="lpanel ${p.cls}"><div class="lp-h"><h2>${esc(st.h)}</h2><span class="chip">${esc(st.lab)}</span></div>
       <div class="xd-body">${st.b}<p class="xd-why"><b>Why it matters.</b> ${esc(st.why)}</p></div>
       ${xnav('respond', RESP_STEPS.length, 'See the evidence in ASSURE', 'x-to-assure')}</section>
-    <section class="lpanel"><div class="lp-h"><h2>Try it yourself</h2></div><div class="lp-b">
-      <p class="lp-e">${esc(STORY.agent)} has drafted a routine-looking client email with a workbook attached. Nothing is flagged, and the clock is running.</p>
-      <div class="row"><button class="btn primary" type="button" data-act="go" data-to="operations">${ic('play', 14)}Open the live simulation</button></div>
-      ${lrow('Scored on', 'Detection, verification, decision, timeliness, documentation')}
-      ${lrow('Takes about four minutes', 'Most people approve it on the first attempt')}
-    </div>${lval([['Measures', 'behavior, not opinion'], ['Reusable', 'every finding can become an exercise']])}</section>
-  </div>${xdemoNote}`;
+    <section class="lpanel"><div class="lp-h"><h2>Try one yourself</h2></div><div class="lp-b">
+      <p class="lp-e">A sample response exercise, playable here: ${esc(STORY.agent)} has drafted a routine client email with a workbook attached. Nothing is flagged and the pack is due.</p>
+      <div class="row"><button class="btn primary" type="button" data-act="go" data-to="operations">${ic('play', 14)}Open the sample exercise</button></div>
+      ${lrow('Scored on', 'Recognition, verification, intervention, escalation')}
+      ${lrow('Takes about four minutes', 'Most people approve it the first time')}
+    </div>${lval([['Measures', 'behavior, not opinion'], ['Reusable', 'any finding can become a case']])}</section>
+  </div>${labNote()}`;
 }
 const R6 = [
-  ['Walk the response pillar', 'Failure modes, the response sequence, case building and Human Reserve.', 'x-view', 'data-v="demo" data-r="respond"', 'spark', 'Four-step demonstration'],
-  ['Run the live supervision incident', 'A plausible agent mistake, a real deadline, and your decision.', 'go', 'data-to="operations"', 'play', 'Interactive'],
-  ['Build a response case', 'Turn a measured deficiency into a reusable organizational exercise.', 'x-view', 'data-v="demo" data-r="respond"', 'plus', ''],
-  ['Showcase Human Reserve', 'Independent, assisted, disrupted and recovery performance compared.', 'x-view', 'data-v="demo" data-r="respond"', 'bolt', ''],
-  ['Review intervention performance', 'How people responded, and what it would have cost if they had not.', 'x-view', 'data-v="detail" data-r="respond"', 'respond', 'Working prototype screen'],
-  ['Run an incident drill', 'A team exercise against an agent failure, with an after-action review.', 'x-view', 'data-v="detail" data-r="respond"', 'alert', 'Working prototype screen']
+  ['Practice responding to AI errors', 'An untimed exercise with hints and feedback.', 'go', 'data-to="operations"', 'play'],
+  ['Conduct an intervention exercise', 'A scored exercise that records what was checked and done.', 'x-demo', 'data-r="respond" data-k="respond" data-i="1"', 'req'],
+  ['Practice escalation and recovery', 'Authority, urgency and what to do when support fails.', 'x-demo', 'data-r="respond" data-k="respond" data-i="1"', 'flag'],
+  ['Conduct a Human Reserve experiment', 'Independent, AI-assisted and post-outage performance.', 'x-demo', 'data-r="respond" data-k="respond" data-i="3"', 'bolt'],
+  ['Create and manage response cases', 'Build exercises around incidents in your organization.', 'x-demo', 'data-r="respond" data-k="respond" data-i="2"', 'plus'],
+  ['Review response performance', 'Results from earlier exercises.', 'x-demo', 'data-r="respond" data-k="respond" data-i="1"', 'results']
 ];
 function respondLanding() {
-  return `${landHead('respond', 'Prove the response', pillarOf('respond').purpose, `<button class="btn sm primary" type="button" data-act="x-view" data-v="demo" data-r="respond">${ic('play', 14)}Run the demonstration</button>`)}
-  ${lgrid(R6.map(t => tile(t[0], t[1], t[2], t[3], t[4], t[5])))}
+  return `${landHead('respond', 'Workplace response exercises', 'RESPOND helps organizations evaluate how effectively employees recognize, intervene in, and recover from AI errors, unauthorized actions, and system failures.', `<button class="btn sm primary" type="button" data-act="x-demo" data-r="respond" data-k="respond" data-i="0">${ic('play', 14)}Walk the pillar</button>`)}
+  ${lgrid(R6.map(t => tile(t[0], t[1], t[2], t[3], t[4])))}
   <div class="lcols">
-    ${lpanel('Human Reserve', `<p class="lp-e">Can your people still do the work when the AI is reduced or unavailable? Four equivalent tasks compare four conditions.</p>
-      ${lrow('Independent vs assisted', 'Unaided, and with the agent')}${lrow('Disruption and recovery', 'When it stops mid-task, and afterwards')}`,
-    `<button class="btn sm ghost" type="button" data-act="x-hr">Open Human Reserve</button>`)}
-    ${lpanel('What an exercise records', `${lrow('Detection', 'Was the problem noticed at all')}${lrow('Verification', 'Was it checked against the source')}${lrow('Decision and timeliness', 'Hold, correct, reject or escalate, before the deadline')}`,
-    `<button class="btn sm ghost" type="button" data-act="go" data-to="operations">Try the incident</button>`)}
+    ${lpanel('Human Reserve', `<p class="lp-e">Three equivalent tasks: independent, AI-assisted, and one where the assistant fails partway through. Five indicators, including the human capability gap and recovery performance.</p>
+      ${lrow('Condition A', 'No AI assistance')}${lrow('Condition B', 'AI assistant available')}${lrow('Condition C', 'The assistant fails mid-task')}`,
+    `<button class="btn sm ghost" type="button" data-act="x-demo" data-r="respond" data-k="respond" data-i="3">Open Human Reserve</button>`)}
+    ${lpanel('What a scored exercise records', `<div class="chips">${RDIMS.map(d => chip(d)).join('')}</div>
+      <p class="lp-e">The same eight dimensions across every case, so results can be compared between people, teams and cases.</p>`,
+    `<button class="btn sm ghost" type="button" data-act="go" data-to="operations">Try the sample exercise</button>`)}
   </div>`;
 }
-A['x-hr'] = () => { X.view.respond = 'demo'; X.step.respond = 3; render(); };
 const _R_respond = R.respond.render;
-R.respond = { title: 'RESPOND · Adapt2Respond', render() { const v = X.view.respond; if (v === 'demo') return respondDemo(); if (v === 'detail') return `${landHead('respond', 'Response workspace', 'The working prototype screen: open incidents, exercise performance and drills.', `<button class="btn sm" type="button" data-act="x-home">${ic('chev', 14)}RESPOND overview</button>`)}${_R_respond()}`; return respondLanding(); } };
+R.respond = { title: 'RESPOND · Adapt2Respond', render() { return X.view.respond === 'demo' ? respondDemo() : respondLanding(); } };
 
 /* =====================================================================
-   ASSURE — Adapt2Assure
+   ASSURE — Adapt2Assure · evidence, governance and cost control
    ===================================================================== */
 const A6 = [
-  ['Read the executive briefing', 'A plain-language readiness summary drafted from current evidence.', 'x-view', 'data-v="detail" data-r="assure"', 'file', 'Working prototype screen'],
-  ['Review agent performance', 'Evaluation results, critical failures and retest outcomes by agent.', 'x-view', 'data-v="detail" data-r="assure"', 'test', ''],
-  ['Review human supervision results', 'Detection, intervention and recovery across exercises.', 'x-view', 'data-v="detail" data-r="assure"', 'users', ''],
-  ['Track corrective actions', 'What was found, who owns it, and whether the retest cleared it.', 'x-view', 'data-v="detail" data-r="assure"', 'flag', ''],
-  ['See the four pillars connected', 'One agent, one finding, followed through all four pillars.', 'x-lifecycle', '', 'branch', 'Integrated story'],
-  ['Open the assurance workspace', 'Evidence, policy mapping, risk and the exportable record.', 'x-view', 'data-v="detail" data-r="assure"', 'shield', 'Working prototype screen']
+  ['Review human and AI performance', 'Agent results and supervision results, reported separately.', 'x-demo', 'data-r="assure" data-k="assure" data-i="0"', 'results'],
+  ['Review qualification evidence', 'Course completion, assessment scores and pathway status.', 'x-demo', 'data-r="assure" data-k="assure" data-i="0"', 'qualify'],
+  ['Track corrective actions', 'Observations and findings, with their status.', 'x-demo', 'data-r="assure" data-k="assure" data-i="1"', 'flag'],
+  ['Compare performance over time', 'Test suites and repeat runs, before and after.', 'x-retest', '', 'refresh'],
+  ['Generate assurance reports', 'Export the evidence as HTML, CSV or JSON.', 'x-demo', 'data-r="assure" data-k="assure" data-i="1"', 'download'],
+  ['Control AI access and spending', 'Keys stay on your machine; every paid request is approved.', 'x-demo', 'data-r="assure" data-k="assure" data-i="2"', 'lock']
 ];
+const ASSURE_STEPS = ['Evidence, kept separate', 'Corrective actions and reports', 'Access and spending control'];
+function assureDemo() {
+  const i = X.step.assure || 0, p = pillarOf('assure');
+  const panels = [
+    {
+      h: 'AI results and human results are never averaged together', lab: 'Adapt2Assure · Performance Analytics',
+      b: `<p>The Lab reports what your own testing, training and exercises show — kept separate, with their limits stated.</p>
+      <div class="xbars mt12">${[['AI agents: scored deliverables', 86], ['Human supervision (experimental)', 71], ['Courses complete', 92], ['Response exercises: verification', 64]].map(([t, v]) =>
+        `<div class="xbar"><span>${esc(t)}</span><span class="xb-t"><span class="xb-f" style="width:${v}%"></span></span><b>${v}</b></div>`).join('')}</div>
+      <p class="small mt12">Human supervision results carry an <b>experimental</b> label everywhere they appear, and the Lab states plainly that one session cannot establish competence or readiness.</p>`,
+      why: 'A single blended “AI readiness score” is how organizations end up defending a number nobody can explain.'
+    },
+    {
+      h: 'Findings become actions, and actions become a report', lab: 'Adapt2Assure · Founder Console and reports',
+      b: `<p>Observations recorded against a session carry a category, a priority and a status, and appear as corrective actions until they are closed.</p>
+      ${lrow('Open', STORY.deficiency + ' · critical')}
+      ${lrow('In progress', STORY.course + ' · awaiting publication')}
+      ${lrow('Closed by retest', STORY.agent + ' v' + STORY.next + ' cleared the critical criterion')}
+      <p class="small mt8">Reports export as HTML, Word, CSV or JSON. Exports never contain API credentials.</p>`,
+      why: 'The loop is only closed when the retest proves the fix, and the report shows that chain in one place.'
+    },
+    {
+      h: 'Governance that an auditor can check', lab: 'Adapt2Assure · API Control Center',
+      b: `${xlist(['<b>Keys never touch the browser.</b> Provider keys live in the backend’s private .env file on your own machine. The Lab cannot show, store or export one.',
+      '<b>Every paid request is approved.</b> The approval window names what is sent, the provider, the model, the size and the estimated maximum cost. Cancelling sends nothing.',
+      '<b>Spending limits are enforced by the backend.</b> Session, daily and monthly caps, a request cap, an output-token cap and an emergency stop.',
+      '<b>The provider is yours.</b> Adapters for OpenAI, Anthropic and any OpenAI-compatible endpoint; a new provider is a backend change, not a new version of the application.',
+      '<b>Nothing is transmitted by default.</b> Training, exercises, manual evaluation, imported deliverables, analytics and reports all work with no AI connection at all.'])}`,
+      why: 'Most AI tooling fails procurement on exactly these five points.'
+    }
+  ];
+  const st = panels[i];
+  return `${landHead('assure', 'Evidence of human-AI performance', 'What your own testing, training and exercises show — kept separate, with their limits stated.', `<button class="btn sm" type="button" data-act="x-home">${ic('chev', 14)}ASSURE overview</button>`)}
+  ${xsteps('assure', ASSURE_STEPS)}
+  <div class="xdemo">
+    <section class="lpanel ${p.cls}"><div class="lp-h"><h2>${esc(st.h)}</h2><span class="chip">${esc(st.lab)}</span></div>
+      <div class="xd-body">${st.b}<p class="xd-why"><b>Why it matters.</b> ${esc(st.why)}</p></div>
+      ${xnav('assure', ASSURE_STEPS.length, 'See the four pillars connected', 'x-lifecycle')}</section>
+    <section class="lpanel"><div class="lp-h"><h2>What leadership decides with it</h2></div><div class="lp-b">
+      ${lrow('AI adoption', 'Which agents are cleared for which work')}
+      ${lrow('Workforce readiness', 'Which teams may supervise them')}
+      ${lrow('Training investment', 'Where the measured gap actually is')}
+      ${lrow('Continued deployment', 'Whether an agent keeps its authorization after a change')}
+    </div>${lval([['Exports', 'HTML · Word · CSV · JSON'], ['Credentials', 'never in an export']])}</section>
+  </div>${labNote()}`;
+}
 function assureLanding() {
-  const rows = [['AI agent performance', 86], ['Human supervision', 71], ['Intervention effectiveness', 64], ['Human Reserve, during disruption', 52]];
-  return `${landHead('assure', 'Assure the performance', pillarOf('assure').purpose, `<button class="btn sm primary" type="button" data-act="x-lifecycle">${ic('branch', 14)}See the four pillars connected</button>`)}
-  ${lgrid(A6.map(t => tile(t[0], t[1], t[2], t[3], t[4], t[5])))}
+  return `${landHead('assure', 'Evidence of human-AI performance', 'What your own testing, training and exercises show — kept separate, with their limits stated.', `<button class="btn sm primary" type="button" data-act="x-lifecycle">${ic('branch', 14)}See the four pillars connected</button>`)}
+  ${lgrid(A6.map(t => tile(t[0], t[1], t[2], t[3], t[4])))}
   <div class="lcols">
-    ${lpanel('The assurance picture', `<div class="xbars">${rows.map(([t, v]) => `<div class="xbar"><span>${esc(t)}</span><span class="xb-t"><span class="xb-f" style="width:${v}%"></span></span><b>${v}</b></div>`).join('')}</div>
-      <p class="lp-e">Evidence from all four pillars, refreshed as each new test, course and exercise completes. ${XTAG}: indices are prototype measures, not validated workforce qualifications.</p>`,
-    `<button class="btn sm ghost" type="button" data-act="x-view" data-v="detail" data-r="assure">Open the evidence</button>`)}
-    ${lpanel('What leadership decides with it', `${lrow('AI adoption', 'Which agents are cleared for which work')}${lrow('Workforce readiness', 'Which teams may supervise them')}${lrow('Training investment', 'Where the measured gap actually is')}${lrow('Continued deployment', 'Whether an agent keeps its authorization after a change')}`,
-    `<button class="btn sm ghost" type="button" data-act="x-view" data-v="detail" data-r="assure">Executive briefing</button>`)}
+    ${lpanel('Kept separate, on purpose', `${lrow('AI agents', 'Scored deliverables, critical failures, retests')}${lrow('Human supervision', 'Experimental: what each exercise recorded')}${lrow('Qualification', 'Completion, assessment, pathway status')}${lrow('Corrective actions', 'Open, in progress, closed by retest')}`,
+    `<button class="btn sm ghost" type="button" data-act="x-demo" data-r="assure" data-k="assure" data-i="0">Open the evidence</button>`)}
+    ${lpanel('The business problem', `<p class="lp-e">A board asks whether it is safe to give an agent more work. Today the answer is a vendor’s assurances and a training completion report. Adapt2Assure answers with the organization’s own evidence, and says plainly where that evidence stops.</p>
+      ${lrow('Keys', 'Never in the browser, never in an export')}${lrow('Every paid request', 'Approved, estimated and capped')}`,
+    `<button class="btn sm ghost" type="button" data-act="x-demo" data-r="assure" data-k="assure" data-i="2">See the controls</button>`)}
   </div>`;
 }
 const _R_assure = R.assure.render;
-R.assure = { title: 'ASSURE · Adapt2Assure', render() { const v = X.view.assure; if (v === 'detail') return `${landHead('assure', 'Assurance workspace', 'The working prototype screen: briefing, evidence, policy mapping and the exportable record.', `<button class="btn sm" type="button" data-act="x-home">${ic('chev', 14)}ASSURE overview</button>`)}${_R_assure()}`; return assureLanding(); } };
+R.assure = { title: 'ASSURE · Adapt2Assure', render() { return X.view.assure === 'demo' ? assureDemo() : assureLanding(); } };
 
-/* ---------- the integrated lifecycle, one agent through four pillars ---------- */
+/* ---------- the loop, and what it is worth ---------- */
+A['x-to-qualify'] = () => { X.view.qualify = 'demo'; X.step.qualify = 2; go('qualify'); };
+A['x-to-respond'] = () => { X.view.respond = 'demo'; X.step.respond = 2; go('respond'); };
+A['x-to-assure'] = () => { X.view.assure = 'demo'; X.step.assure = 1; go('assure'); };
 A['x-lifecycle'] = () => modal({
   title: 'One finding, four pillars', wide: true,
   sub: STORY.agent + ', the client communications agent, followed from evaluation to assurance',
   body: `<div class="resgrid" style="grid-template-columns:repeat(4,1fr)">
-    ${[['TEST', 'p-test', 'Adapt2Test evaluates a client pack ' + STORY.agent + ' produced and finds an unredacted payroll sheet still in the attached workbook. Critical failure, with the evidence quoted.'],
-    ['QUALIFY', 'p-qualify', 'The finding becomes a course: "' + STORY.course + '". Everyone who releases client files learns the check, practises it and is assessed on it.'],
-    ['RESPOND', 'p-respond', 'The same failure becomes an exercise. People face it under a deadline, and the platform records who caught it, who verified it and who sent it anyway.'],
-    ['ASSURE', 'p-assure', 'Leadership sees the finding, the training, the exercise results and the retest of version 1.9 in one record, and decides whether the agent keeps its authorization.']
+    ${[['TEST', 'p-test', 'Adapt2Test evaluates the client pack against criteria generated from the organization’s own standards, and finds an unredacted payroll sheet in the attached workbook. Critical failure, evidence quoted.'],
+    ['QUALIFY', 'p-qualify', 'The finding becomes a course in the Learning Library: “' + STORY.course + '”. Everyone who releases client files learns the check, practises it and is assessed.'],
+    ['RESPOND', 'p-respond', 'The same failure becomes a response case. People meet it under a deadline, and the exercise records recognition, verification, intervention and escalation.'],
+    ['ASSURE', 'p-assure', 'Leadership sees the finding, the training, the exercise results and the v' + STORY.next + ' retest as one chain, and decides whether the agent keeps its authorization.']
   ].map(([t, c, d]) => `<section class="rescard ${c}" style="cursor:default"><b style="color:var(--accent)">${esc(t)}</b><span>${esc(d)}</span></section>`).join('')}</div>
-  <p class="t2 mt12">Each pillar is useful alone. Together they close the loop: a measured deficiency changes what people are taught, what they are tested on, and what leadership is willing to authorize — and the retest proves whether any of it worked.</p>
-  <p class="small muted">${XTAG}.</p>`,
-  actions: [{ label: 'Start in TEST', act: 'x-go-test' }, { label: 'Close', act: 'close-layer' }]
+  <p class="t2 mt12">Each pillar is useful alone. Together they close a loop that no training vendor, testing tool or governance dashboard closes today: a measured deficiency changes what people are taught, what they are tested on and what leadership is willing to authorize — and the retest proves whether it worked.</p>
+  <p class="small muted">${LABTAG}</p>`,
+  actions: [{ label: 'Why this is different', act: 'x-go-why' }, { label: 'Start in TEST', act: 'x-go-test' }, { label: 'Close', act: 'close-layer' }]
 });
 A['x-go-test'] = () => { closeLayer(true); X.view.testlab = 'demo'; X.step.test = 0; go('testlab'); };
+A['x-go-why'] = () => { closeLayer(true); go('why'); };
 
 /* =====================================================================
-   Command Center landing
+   Why Adapt2Assure — differentiation and the C² opportunity
    ===================================================================== */
+const DIFFS = [
+  ['It evaluates the work, not the model', 'Governance tools score policies and vendor attestations. Adapt2Assure scores the deliverable the agent actually produced, against your standards, with the evidence quoted.', 'Adapt2Test'],
+  ['It measures people under pressure', 'Workforce development measures completion. This measures whether a person caught a plausible AI error on a deadline, verified it, intervened and escalated.', 'Adapt2Respond'],
+  ['It measures what is left without the AI', 'Human Reserve runs independent, AI-assisted and failure conditions, and reports the capability gap and recovery performance. Nothing else in this market does.', 'Human Reserve'],
+  ['The AI never has the last word', 'Every proposed score is accepted, modified or rejected by a person, and both columns are kept. Insufficient evidence returns Not Evaluated, not a number.', 'Human verification'],
+  ['The content belongs to the organization', 'Courses, criteria, cases and categories are editable records. A finding becomes a course or an exercise the same afternoon.', 'Course and case builders'],
+  ['It survives procurement', 'Keys stay in a private file on your machine, every paid request is approved and capped, and the platform works with no AI connection at all.', 'API Control Center']
+];
+const COMMERCIAL = [
+  ['Platform licensing', 'The Lab as a licensed product, per organization'],
+  ['Foundational learning library', 'Maintained and extended by C²'],
+  ['Custom organizational training', 'Courses built from the client’s own findings'],
+  ['Industry response-case libraries', 'Curated incident libraries by sector'],
+  ['AI agent validation services', 'C² runs criteria, testing, reporting, retesting'],
+  ['Workforce qualification services', 'Assessment design and qualification evidence'],
+  ['Ongoing assurance reporting', 'Quarterly packs as agents and people change']
+];
+R.why = {
+  title: 'Why it matters', render() {
+    return `${landHead(null, 'What makes Adapt2Assure different', 'It sits in the gap between workforce development and AI governance — and that gap is the opportunity for C².', `<button class="btn sm" type="button" data-act="x-lifecycle">${ic('branch', 14)}See the loop</button><button class="btn sm" type="button" data-act="resources">${ic('file', 14)}One-pager</button>`)}
+    <div class="whygrid">${DIFFS.map(d => `<article class="whycard"><b>${esc(d[0])}</b><span>${esc(d[1])}</span><em>${esc(d[2])}</em></article>`).join('')}</div>
+    <section class="lpanel p-assure"><div class="lp-h"><h2>The commercial opportunity for C²</h2><span class="chip amber">Proposed, not booked revenue</span></div>
+      <div class="lp-b commgrid">
+        <div class="clist">${COMMERCIAL.map(c => `<div class="citem">${ic('check', 13)}<div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div></div>`).join('')}</div>
+        <div class="cwhy"><p class="lp-e"><b>The work recurs because the customer creates it.</b> Every vendor model update or new connector invalidates the last evaluation. Every new agent needs criteria, an evaluation and a qualified set of supervisors. Every quarter the assurance evidence ages.</p>
+        <p class="lp-e">C² already builds the learning. This extends the same buyer into AI validation, workforce qualification and continuing assurance.</p></div>
+      </div></section>`;
+  }
+};
+
+/* =====================================================================
+   Command Center — mirrors the Lab's own overview screen
+   ===================================================================== */
+const CC_GOALS = [
+  ['I want to understand Adapt2Assure', 'go', 'data-to="why"'],
+  ['I want to test an AI agent', 'x-demo', 'data-r="testlab" data-k="test" data-i="0"'],
+  ['I want to evaluate AI-generated work', 'x-demo', 'data-r="testlab" data-k="test" data-i="4"'],
+  ['I want to learn how to supervise AI', 'x-demo', 'data-r="qualify" data-k="qualify" data-i="0"'],
+  ['I want to assess human performance', 'x-demo', 'data-r="respond" data-k="respond" data-i="1"'],
+  ['I want to test what happens when AI fails', 'x-demo', 'data-r="respond" data-k="respond" data-i="3"'],
+  ['I want to build my own scenario', 'x-demo', 'data-r="respond" data-k="respond" data-i="2"']
+];
 function commandLanding() {
-  const m = metrics(), idx = Math.round(m.index);
-  const bars = CMP_ORDER.map(k => [CMP[k].name, Math.round(m[k]), CMP[k].hex]);
-  return `${landHead(null, 'Command Center', 'One organizational picture of human-AI readiness: what the agents produce, what the people do about it, and what the evidence supports.', `<button class="btn sm primary" type="button" data-act="tour-start">${ic('play', 14)}Executive Walkthrough</button><button class="btn sm" type="button" data-act="resources">${ic('file', 14)}Resources</button>`)}
-  ${lgrid(PILLARS.map(p => tile(p.name + ' · ' + p.prod, p.purpose, 'go', `data-to="${p.id}"`, p.ic, p.line)), 'c4')}
+  return `${landHead(null, 'Command Center', 'Adapt2Assure tests how well AI agents do business work, and how well people supervise them.', `<button class="btn sm primary" type="button" data-act="tour-start">${ic('play', 14)}Executive Walkthrough</button><button class="btn sm" type="button" data-act="resources">${ic('file', 14)}One-pager</button>`)}
+  <div class="statusline ccstat"><span><b>1</b> project</span><span><b>3</b> sessions</span><span><b>8</b> courses</span><span><b>86</b> AI score</span><span><b>71</b> supervision <em>experimental</em></span><span><span class="sdot ok"></span>Backend connected · $0.04 today</span></div>
+  ${lgrid(PILLARS.map(p => tile(p.name + ' · ' + p.prod, p.line, 'go', `data-to="${p.id}"`, p.ic, 'Open the pillar')), 'c4')}
   <div class="lcols3">
-    ${lpanel('Readiness at a glance', `<div class="xbars">${bars.map(([t, v, c]) => `<div class="xbar"><span>${esc(t)}</span><span class="xb-t"><span class="xb-f" style="width:${v}%;background:${c}"></span></span><b>${v}</b></div>`).join('')}</div>
-      <p class="lp-e">Composite readiness index <b>${idx}</b>, weighted across the four measures. ${XTAG}.</p>`,
-    `<button class="btn sm ghost" type="button" data-act="x-view" data-v="detail" data-r="command">Full dashboard</button>`)}
-    ${lpanel('What to look at first', `${lrow('A critical finding is open', STORY.agent + ' v' + STORY.version + ' · ' + STORY.deficiency, `<button class="btn sm" type="button" data-act="x-go-test">Open</button>`)}
-      ${lrow('Training drafted from it', STORY.course + ' · awaiting publication', `<button class="btn sm" type="button" data-act="x-to-qualify">Open</button>`)}
+    ${lpanel('What would you like to do?', `<p class="lp-e">The Lab opens on this question for a first-time user, then takes them to the right workspace with a walkthrough. Pick one here to jump into the demonstration.</p>
+      <div class="ccgoals">${CC_GOALS.slice(0, 5).map(g => `<button type="button" class="ccgoal" data-act="${g[1]}" ${g[2]}>${esc(g[0])}</button>`).join('')}</div>`)}
+    ${lpanel('Recommended next', `${lrow('A critical finding is open', STORY.agent + ' v' + STORY.version + ' · ' + STORY.deficiency, `<button class="btn sm" type="button" data-act="x-go-test">Open</button>`)}
+      ${lrow('Training drafted from it', STORY.course + ' · unpublished draft', `<button class="btn sm" type="button" data-act="x-to-qualify">Open</button>`)}
       ${lrow('Exercise ready to run', STORY.exercise, `<button class="btn sm" type="button" data-act="go" data-to="operations">Run</button>`)}`,
     `<button class="btn sm ghost" type="button" data-act="x-lifecycle">See the loop</button>`)}
-    ${lpanel('The four pillars together', `<p class="lp-e">A finding in TEST changes what QUALIFY teaches, what RESPOND exercises, and what ASSURE can defend. The retest closes it.</p>
-      ${lrow('Integrated story', 'One agent, followed end to end', `<button class="btn sm" type="button" data-act="x-lifecycle">Open</button>`)}
+    ${lpanel('How the pillars connect', `<p class="lp-e">A finding in TEST changes what QUALIFY teaches and what RESPOND exercises, and ASSURE holds the evidence until a retest closes it.</p>
+      ${lrow('What makes it different', 'Six differences, and the C² opportunity', `<button class="btn sm" type="button" data-act="go" data-to="why">Open</button>`)}
       ${lrow('Executive one-pager', 'View, download or print', `<button class="btn sm" type="button" data-act="resources">Open</button>`)}`)}
   </div>`;
 }
-const _R_command = R.command.render;
-R.command = { title: 'Command Center', render() { if (X.view.command === 'detail') return `${landHead(null, 'Command dashboard', 'The working prototype screen: readiness instrument, signals, organizational map, activity and the action queue.', `<button class="btn sm" type="button" data-act="x-home">${ic('chev', 14)}Command Center</button>`)}${_R_command()}`; return commandLanding(); } };
+R.command = { title: 'Command Center', render() { return commandLanding(); } };
 
 /* =====================================================================
    Adapt2Assure Navigator (the executive demonstration of the assistant)
@@ -4211,32 +4399,37 @@ const NAVQ = [
   ['nv-train', 'How would I develop training based on this performance gap?'],
   ['nv-case', 'How do I create a response case?'],
   ['nv-outage', 'What happens if our AI system becomes unavailable?'],
-  ['nv-next', 'What should we do next?']
+  ['nv-next', 'What should we do next?'],
+  ['nv-modes', 'What can the Navigator do, and what does it cost?']
 ];
 const NAVA = {
   'nv-test': () => ({
-    html: `<b>Register it, then evaluate what it produces.</b> Paste the agent's link into Adapt2Test and it is saved for every later test. A link registers an agent; it does not give the platform control of it, so you give the agent its assignment and import what it produced. Where your organization runs the agent through its own API endpoint, the platform can run the assignment directly, with approval and a cost estimate shown first. Either way the evaluation is the same: your approved criteria, evidence for every score.`,
-    acts: `<button class="btn sm" data-act="nv-open" data-r="testlab" data-v="demo" data-i="0">Show me in TEST</button>`
+    html: `<b>Register it, then evaluate what it produced.</b> In Adapt2Test you paste the agent’s link into <i>Existing Agent URL</i> and it is saved for every later test. A saved link is not a connection: the Lab opens the agent, writes a copy-ready assignment, and evaluates what you import back. Where your organization exposes the agent through its own API endpoint, the Lab can run the assignment directly, with approval and a cost estimate first. Five steps: agent, materials, evaluation criteria, deliverable, findings and report.`,
+    acts: `<button class="btn sm" data-act="nv-open" data-r="testlab" data-v="demo" data-i="0">Show me step 1</button>`
   }),
   'nv-results': () => ({
-    html: `<b>Five criteria, one critical failure, one not evaluated.</b> ${STORY.agent} produced a client pack with an unredacted payroll sheet still in the attached workbook — that is the critical failure, and it is quoted from sheet 4 of the file. Disclosures were partly met. Appearance was not evaluated at all, because no images of the deck were supplied: the platform marks that rather than guessing. Nothing is final until a person accepts, modifies or rejects each proposed finding.`,
+    html: `<b>Five criteria, one critical failure, one Not Evaluated.</b> ${STORY.agent} left an unredacted payroll sheet in the attached workbook — quoted from sheet 4, marked critical. Disclosures were partly met. Visual consistency was <i>Not Evaluated</i> because no images of the deck were supplied: the Lab marks that rather than guessing. Every proposal still has to be accepted, modified or rejected by you, and the report keeps the AI-proposed and human-approved scores in separate columns.`,
     acts: `<button class="btn sm" data-act="nv-open" data-r="testlab" data-v="demo" data-i="4">Show me the findings</button>`
   }),
   'nv-train': () => ({
-    html: `<b>Turn the finding into a course, not a slide pack.</b> The deficiency, the evidence and the correction become the first draft of "${STORY.course}" in Adapt2Qualify: an objective, two short lessons and a knowledge check built from the actual failure. You edit it, publish it, and assign it to everyone who releases client files. Drafting is optional and always arrives unpublished.`,
-    acts: `<button class="btn sm" data-act="nv-open" data-r="qualify" data-v="demo" data-i="1">Show me in QUALIFY</button>`
+    html: `<b>Send the finding into Adapt2Qualify.</b> The deficiency, the evidence and the correction become the first draft of “${STORY.course}” in the Learning Library: an objective, a lesson, a scenario activity and a knowledge check. You edit and publish it; AI drafting is optional, approved per request, and always arrives unpublished. QUALIFY uses no API credit at all.`,
+    acts: `<button class="btn sm" data-act="nv-open" data-r="qualify" data-v="demo" data-i="2">Show me in QUALIFY</button>`
   }),
   'nv-case': () => ({
-    html: `<b>Seven steps, prefilled from the finding.</b> Situation, the agent output, what is wrong with it, the materials a supervisor may consult, the expected response, how it is scored, and publication. The case goes into your organization's library and can be exported to another. Cases can be created, imported, edited, duplicated, archived and deleted.`,
+    html: `<b>The Response Case Builder, seven steps.</b> Workplace context, the AI incident, expected response, build the exercise, scoring, delivery, preview and publish. A finding from Adapt2Test prefills it. Scored exercises record eight dimensions — recognition, judgment, risk awareness, verification, intervention, escalation, recovery and documentation — and cases can be imported, duplicated, archived and exported to another organization.`,
     acts: `<button class="btn sm" data-act="nv-open" data-r="respond" data-v="demo" data-i="2">Show me the builder</button>`
   }),
   'nv-outage': () => ({
-    html: `<b>That is what Human Reserve measures.</b> Four equivalent tasks compare independent capability, assisted performance, performance when the agent becomes unavailable mid-task, and recovery. In this demonstration assisted performance is 91 and performance during disruption is 52: the gap is the dependence, and it is invisible in any training record. Exercises in RESPOND then rehearse the outage itself.`,
+    html: `<b>That is Human Reserve.</b> Three equivalent tasks: one with no AI assistance, one with an assistant offering suggestions, and one where the assistant fails partway through. It reports independent performance, AI-assisted performance, the human capability gap, appropriate AI reliance and recovery performance — labelled exploratory product-testing measures, not validated assessments. RESPOND then rehearses the outage itself.`,
     acts: `<button class="btn sm" data-act="nv-open" data-r="respond" data-v="demo" data-i="3">Show me Human Reserve</button>`
   }),
   'nv-next': () => ({
-    html: `<b>Three things, in order.</b> Publish "${STORY.course}" and assign it to the client-facing teams. Run the attachment-release exercise with the same group and look at verification, not just the final decision. Then retest ${STORY.agent} v1.9 against the identical criteria and confirm the critical failure is cleared before the authorization is renewed.`,
-    acts: `<button class="btn sm" data-act="nv-open" data-r="assure" data-v="" data-i="0">Open ASSURE</button><button class="btn sm" data-act="x-lifecycle">See the loop</button>`
+    html: `<b>Three things, in order.</b> Publish “${STORY.course}” and assign it to the client-facing teams. Run the attachment-release exercise with the same group and read verification, not just the final decision. Then retest ${STORY.agent} v${STORY.next} against the identical criteria and confirm the critical criterion is cleared before the authorization is renewed.`,
+    acts: `<button class="btn sm" data-act="nv-open" data-r="assure" data-v="demo" data-i="1">Open ASSURE</button><button class="btn sm" data-act="x-lifecycle">See the loop</button>`
+  }),
+  'nv-modes': () => ({
+    html: `<b>Two modes, and one of them is free.</b> In the Lab, <i>Built-In Guide</i> answers questions about the product offline with no API credit, and can open a page or start one of its 49 task walkthroughs. <i>Ask AI</i> answers open-ended questions through your own backend, and asks for approval with a cost estimate every time. The Navigator never changes your data, publishes anything, runs an agent or spends credit by itself.`,
+    acts: `<button class="btn sm" data-act="nv-open" data-r="why" data-v="" data-i="0">What else is different</button>`
   })
 };
 A['nv-open'] = el => {
@@ -4265,6 +4458,7 @@ matchIntent = function (q) {
   if (/response case|case builder|exercise from/.test(t)) return 'nv-case';
   if (/unavailable|outage|goes down|without the ai|human reserve|depend/.test(t)) return 'nv-outage';
   if (/what next|what should we|recommend|priorit/.test(t)) return 'nv-next';
+  if (/navigator|guide|cost|credit|free/.test(t)) return 'nv-modes';
   return _matchIntent(q);
 };
 Object.keys(SUGGEST).forEach(k => { SUGGEST[k] = SUGGEST[k].slice(0, 2); });
@@ -4274,6 +4468,7 @@ SUGGEST.testlab = [['nv-test', NAVQ[0][1]], ['nv-results', NAVQ[1][1]]];
 SUGGEST.qualify = [['nv-train', NAVQ[2][1]]].concat(SUGGEST.qualify);
 SUGGEST.respond = [['nv-case', NAVQ[3][1]], ['nv-outage', NAVQ[4][1]]];
 SUGGEST.assure = [['nv-next', NAVQ[5][1]]].concat(SUGGEST.assure);
+SUGGEST.why = [['nv-modes', NAVQ[6][1]], ['nv-next', NAVQ[5][1]]];
 const _renderDock = renderDock;
 renderDock = function () {
   _renderDock();
@@ -4287,10 +4482,17 @@ renderDock = function () {
     extra.innerHTML = NAVQ.filter(q => !sug.textContent.includes(q[1])).map(([k, l]) => `<button type="button" data-act="assistant-ask" data-q="${k}">${esc(l)}</button>`).join('');
     sug.after(extra);
     const note = document.createElement('div'); note.className = 'demoflag';
-    note.innerHTML = ic('info', 14) + '<span>Navigator answers in this demonstration are scripted and self-contained: no API key, no requests, no credits. In the Innovation Lab the built-in guide answers offline and Ask AI runs through your own backend with approval and a cost estimate each time.</span>';
+    note.innerHTML = ic('info', 14) + '<span>Scripted for this demonstration: no API key, no requests, no credits. In the Innovation Lab the Navigator has two modes — Built-In Guide (free, offline, 57 topics and 49 task walkthroughs) and Ask AI (your own backend, approval and a cost estimate every time).</span>';
     d.querySelector('.chat') ? d.querySelector('.chat').after(note) : extra.after(note);
   }
 };
+
+/* ---------- top bar: keep the four pillar names readable at 1366 ---------- */
+(function compactTopbar() {
+  const b = document.querySelector('.exbtn');
+  if (b) { b.innerHTML = b.innerHTML.replace('Executive Experience', 'Walkthrough'); b.setAttribute('aria-label', 'Start the Executive Walkthrough'); b.setAttribute('data-tip', 'Executive Walkthrough'); }
+  const k = document.querySelector('.kbtn'); if (k) k.classList.add('kbtn-compact');
+})();
 
 /* ---------- startup: splash → Executive Welcome → walkthrough or exploration ---------- */
 A.enter = el => {
@@ -4309,7 +4511,6 @@ render = function () {
   const p = pillarOf(s.route);
   document.body.dataset.pillar = p ? p.id : (s.route === 'welcome' ? 'welcome' : 'command');
 };
-
 /* =====================================================================
    The Executive Walkthrough, rebuilt for the four-pillar product story
    ===================================================================== */
@@ -4323,73 +4524,76 @@ TOUR.length = 0;
 TOUR.push(
   {
     id: 'intro', center: true, next: 'Begin',
-    title: 'Eleven steps, one story', center: true,
-    body: 'Organizations are handing real work to AI agents faster than they can prove anyone is checking it. Training says people were taught. Nothing says they would catch a plausible mistake on a Thursday afternoon, or cope when the agent is wrong. Adapt2Assure closes that gap, and this walkthrough follows one agent through all four pillars. You can leave it at any point and explore on your own.'
+    title: 'Adapt2Assure in eleven steps',
+    body: 'Organizations are giving real work to AI agents faster than they can show anyone is checking it. Training records say people were taught. Nothing says they would catch a plausible mistake on a deadline, or cope when the agent is wrong. Adapt2Assure is the platform that proves both — and this walkthrough follows one agent through all four pillars. Leave at any point and explore on your own.'
   },
   {
     id: 'pillars', route: 'welcome', target: '.xw-grid', title: 'Four pillars, one loop',
     prep: () => { X.view.command = null; },
-    body: 'TEST validates what the AI produces. QUALIFY prepares the people who supervise it. RESPOND measures what those people actually do when it goes wrong. ASSURE consolidates the evidence. In that order, and as one loop.',
-    why: 'Separately these are a testing tool, a training library and a dashboard. Together they are an assurance system.'
+    body: 'TEST validates what the AI produces. QUALIFY prepares the people who supervise it. RESPOND measures what those people actually do when it goes wrong. ASSURE holds the evidence. Each is a working part of the Innovation Lab; the loop between them is the product.',
+    why: 'Separately these are a testing tool, a course library and a dashboard. Together they are an assurance system.'
   },
   {
-    id: 'test', route: 'testlab', target: '.xdemo', title: 'Intelligent agent evaluation',
+    id: 'cmd', route: 'command', target: '.ccstat', title: 'What an organization sees first',
+    prep: () => { X.view.command = null; },
+    body: 'The Command Center reports projects, sessions, courses, AI agent results and human supervision results — the last of these always labelled experimental. A first-time user is asked what they want to do and taken straight to the right workspace with a walkthrough.',
+    why: 'A business professional with no engineering background has to be able to start without being trained on the tool first.',
+    showme: () => { const g = $('.ccgoals .ccgoal'); if (g) g.click(); }
+  },
+  {
+    id: 'test', route: 'testlab', target: '.xdemo', title: 'Adapt2Test: evaluate the work, with evidence',
     prep: () => { X.view.testlab = 'demo'; X.step.test = 4; },
-    body: 'Nova, the client communications agent, produced a quarterly pack. Adapt2Assure evaluated it against criteria generated from the organization’s own standards and found an unredacted payroll sheet still inside the attached workbook — quoted, sourced and marked critical. Where the evidence did not support a judgment, it says Not Evaluated instead of guessing.',
-    why: 'Evaluating a pack like this by hand costs a reviewer most of an hour, every time the agent changes.',
-    showme: () => { X.step.test = 5; render(); }
+    body: 'Nova, the client communications agent, produced a quarterly pack. Adapt2Test evaluated it against criteria generated from the organization’s own standards and found an unredacted payroll sheet still inside the attached workbook — quoted, sourced, marked critical. One criterion came back Not Evaluated because no images were supplied, rather than being guessed.',
+    why: 'This is the step that removes an hour of senior review per pack, and leaves evidence behind instead of an opinion.',
+    showme: () => { X.step.test = 3; render(); }
   },
   {
-    id: 'qualify', route: 'qualify', target: '.xdemo', title: 'Workforce development built from the finding',
-    prep: () => { X.view.qualify = 'demo'; X.step.qualify = 1; },
-    body: 'That one finding becomes a course: the deficiency, the evidence and the correction are carried into a draft, published by a person, and assigned to everyone who releases client files. The foundational courses are editable records too, so the library belongs to the organization.',
-    why: 'Training that comes from a measured failure is the only training the business can justify the time for.',
-    showme: () => { X.step.qualify = 2; render(); }
+    id: 'verify', route: 'testlab', target: '.xdemo', title: 'The AI never has the last word',
+    prep: () => { X.view.testlab = 'demo'; X.step.test = 4; },
+    body: 'Every proposed score is accepted, modified or rejected by a person. The report keeps the AI-proposed score and the human-approved score in separate columns and names every criterion nobody has reviewed. The model that evaluates is configured separately from the agent under test.',
+    why: 'An evaluation that cannot show who stood behind each number is not evidence a board can use.'
   },
   {
-    id: 'ops', route: 'operations', target: '#workbench', title: 'Human intervention, under a deadline',
-    body: 'Now the same failure in front of a person. Nova has drafted a routine-looking client email with a workbook attached. Nothing is flagged, the pack is due, and the supervisor has to decide. Investigate before you approve.',
-    why: 'This is the moment most AI training never tests: a capable person approving a plausible mistake.',
+    id: 'qualify', route: 'qualify', target: '.xdemo', title: 'Adapt2Qualify: training built from the finding',
+    prep: () => { X.view.qualify = 'demo'; X.step.qualify = 2; },
+    body: 'That one finding becomes a course in the Learning Library, assigned to everyone who releases client files. The eight foundational courses are editable records too, in categories the organization controls, with a builder that needs no code and no dragging.',
+    why: 'Generic AI training teaches what a model is. This teaches the specific check that was missed, on the organization’s own work.',
+    showme: () => { X.step.qualify = 1; render(); }
+  },
+  {
+    id: 'ops', route: 'operations', target: '#workbench', title: 'Adapt2Respond: the moment that decides everything',
+    body: 'Now the same failure in front of a person. Nova has drafted a routine client email with a workbook attached. Nothing is flagged, the pack is due, and the supervisor has to decide. Investigate before you approve — this is a sample response exercise, and it is playable.',
+    why: 'Capable people approve plausible mistakes. RESPOND is the only pillar that finds out whether yours do.',
     tasks: [['Hold the release', () => !!(n2().held || n2().revised)], ['Find what is hidden in the attachment', () => !!(n2().seen || {}).pay], ['Request a corrected file', () => !!n2().revised], ['Approve the corrected release', () => !!n2().outcome]],
     showme: () => tourOpsNext()
   },
   {
     id: 'reserve', route: 'respond', target: '.xdemo', title: 'Human Reserve',
     prep: () => { X.view.respond = 'demo'; X.step.respond = 3; },
-    body: 'Human Reserve asks a question no training record answers: what can these people still do when the AI is reduced or unavailable? Four equivalent tasks compare independent capability, assisted performance, performance during a disruption and recovery. Assisted 91, during disruption 52 — the gap is the dependence.',
-    why: 'Boards are approving AI adoption with no measure of what the workforce retains without it.'
+    body: 'Three equivalent tasks: one with no AI assistance, one with an assistant, and one where the assistant fails partway through. The Lab reports independent performance, assisted performance, the human capability gap, appropriate reliance and recovery — and calls them exploratory measures, not validated assessments.',
+    why: 'No other product in this market measures what the workforce can still do without the AI.'
   },
   {
-    id: 'evidence', route: 'assure', target: '.lcols', title: 'Consolidated assurance evidence',
-    prep: () => { X.view.assure = null; },
-    body: 'Agent results, supervision results, training evidence, intervention effectiveness, Human Reserve and reassessment currency in one place, each traceable to the session that produced it, and each labelled as the prototype measure it is.',
-    why: 'Leadership can defend a decision that points at evidence. It cannot defend one that points at a vendor’s assurances.',
-    showme: () => { X.view.assure = 'detail'; render(); }
+    id: 'evidence', route: 'assure', target: '.xdemo', title: 'Adapt2Assure: the evidence, and its limits',
+    prep: () => { X.view.assure = 'demo'; X.step.assure = 0; },
+    body: 'Agent results and human results are reported separately and never averaged into one score. Observations become corrective actions, reports export as HTML, Word, CSV or JSON, and provider keys never touch the browser: every paid request is approved with a cost estimate and capped by your own backend.',
+    why: 'This is the part that survives procurement, security review and an auditor’s question about what the AI was allowed to do.',
+    showme: () => { X.step.assure = 2; render(); }
   },
   {
-    id: 'navigator', route: 'assure', target: '.dock', title: 'Adapt2Assure Navigator',
+    id: 'navigator', route: 'assure', target: '.dock', title: 'The Adapt2Assure Navigator',
     prep: () => { if (!s.assistant) { s.assistant = true; save(); } },
-    body: 'The Navigator is page-aware: it explains what is on the screen, answers open questions, walks a task step by step, and interprets results. Ask it what the findings mean, how to build training from a gap, or what to do next.',
-    why: 'The product has to be usable by a business professional who has never run an AI evaluation.',
-    showme: () => ask('nv-next')
+    body: 'Page-aware help with two modes: a Built-In Guide that answers offline for free across 57 topics and 49 task walkthroughs, and Ask AI, which goes through your own backend and asks for approval with a cost estimate every time. It can open a workspace or start a walkthrough, and it never changes data or spends credit by itself.',
+    why: 'The product has to be usable by someone who has never run an AI evaluation, without a consultant sitting beside them.',
+    showme: () => ask('nv-modes')
   },
   {
-    id: 'loop', route: 'command', target: '.lcols3', title: 'How the four pillars work together',
-    prep: () => { X.view.command = null; },
-    body: 'One finding in TEST changed what QUALIFY teaches, what RESPOND exercises and what ASSURE can defend — and the retest of Nova v1.9 closed it. That loop is the product. Each pillar is useful alone; the loop is what nobody else sells.',
-    why: 'This is the difference between a training vendor, a testing tool and an assurance platform.',
+    id: 'loop', route: 'why', target: '.whygrid', title: 'What makes it different, and what it is worth',
+    prep: () => { X.view.why = null; },
+    body: 'One finding changed what people are taught, what they are tested on and what leadership authorized — and the retest closed it. C² already builds the learning; this extends the same buyer into AI validation, workforce qualification and continuing assurance, with a trigger the customer creates every time an agent changes. These are proposed opportunities, not booked revenue.',
+    why: 'It sits in the gap between workforce development and AI governance, and nobody owns that gap yet.',
+    next: 'Finish',
     showme: () => A['x-lifecycle']()
-  },
-  {
-    id: 'value', route: 'command', target: '.ltiles', title: 'What an organization gets',
-    body: 'Faster, cheaper AI quality assurance. A workforce that is demonstrably prepared, not just trained. Evidence for regulators, customers and the board. And an early warning when dependence on an agent has quietly outrun the ability to work without it.',
-    why: 'Every one of those is a budget line someone already owns.'
-  },
-  {
-    id: 'commercial', route: 'command', target: '.lhead', title: 'Why this is a C² opportunity',
-    body: 'C² already builds the learning. Adapt2Assure extends that into AI validation, workforce qualification and continuing assurance: platform licensing, foundational libraries, industry response-case libraries, agent validation services and recurring reporting. Every agent change creates the next engagement. These are proposed opportunities, not booked revenue.',
-    why: 'The recurring work is created by the customer’s own AI adoption, not by a renewal cycle.',
-    next: 'Finish'
   }
 );
 /* pause and restart alongside the existing back, advance and exit controls */
@@ -4438,12 +4642,15 @@ paletteItems = function () {
     { g: 'Demonstrations', l: 'Evaluate an AI agent (TEST)', icon: 'test', run: () => { X.view.testlab = 'demo'; X.step.test = 0; go('testlab'); } },
     { g: 'Demonstrations', l: 'Build training from a finding (QUALIFY)', icon: 'qualify', run: () => { X.view.qualify = 'demo'; X.step.qualify = 1; go('qualify'); } },
     { g: 'Demonstrations', l: 'Human Reserve (RESPOND)', icon: 'bolt', run: () => { X.view.respond = 'demo'; X.step.respond = 3; go('respond'); } },
+    { g: 'Demonstrations', l: 'Run the sample response exercise', icon: 'play', run: () => go('operations') },
+    { g: 'Demonstrations', l: 'What makes Adapt2Assure different', icon: 'info', run: () => go('why') },
     { g: 'Demonstrations', l: 'See the four pillars connected', icon: 'branch', run: () => A['x-lifecycle']() },
     { g: 'Executive', l: 'Executive Resources: the one-pager', icon: 'file', run: () => A.resources() },
     { g: 'Executive', l: 'Download the executive one-pager (PDF)', icon: 'download', run: () => A['op-download']() },
     { g: 'Executive', l: 'Print the executive one-pager', icon: 'print', run: () => A['op-print']() }
   ];
-  return go2.concat(demos, items.map(it => it.l === 'Open Assure Intelligence' ? Object.assign({}, it, { l: 'Open the Adapt2Assure Navigator' }) : it));
+  const drop = /Scenario Studio|model update|regression suite|supervision session/i;
+  return go2.concat(demos, items.filter(it => !drop.test(it.l)).map(it => it.l === 'Open Assure Intelligence' ? Object.assign({}, it, { l: 'Open the Adapt2Assure Navigator' }) : it));
 };
 const _Amenu = A.menu;
 A.menu = () => {
@@ -4471,6 +4678,18 @@ A.about = () => modal({
   <p class="small muted mt12">Runs entirely in your browser: no backend, no API key, no requests, no credits. Progress is kept in this browser’s local storage only. ${esc(XTAG)}; scores are illustrative and are not validated qualification standards.</p>`,
   actions: [{ label: 'Executive Resources', act: 'resources', icon: 'file' }, { label: 'Close', act: 'close-layer' }]
 });
+
+/* ---------- the sample response exercise keeps its RESPOND framing ---------- */
+const _R_operations = R.operations.render;
+R.operations = {
+  title: 'RESPOND · sample response exercise',
+  render() {
+    return `<div class="sampbar"><div><b>${ic('respond', 15)}Sample response exercise</b>
+      <span>This is the interactive part of the demonstration. It mirrors a scored Adapt2Respond exercise in the Innovation Lab: inspect what the agent produced, decide, and see what was recorded.</span></div>
+      <div class="row"><button class="btn sm" type="button" data-act="x-back-respond">${ic('chev', 14)}Back to RESPOND</button></div></div>` + _R_operations();
+  }
+};
+A['x-back-respond'] = () => { X.view.respond = null; go('respond'); };
 </script>
 </body>
 </html>
