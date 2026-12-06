@@ -11008,8 +11008,12 @@ const TECHSPEC_B64 = 'JVBERi0xLjUKJb/3ov4KMSAwIG9iago8PCAvVHlwZSAvT2JqU3RtIC9MZW
     {
       id: 'respond', pillar: 'respond', eyebrow: 'RESPOND · Verify human judgment', interactive: true,
       head: 'Your turn: you are supervising Nova',
-      body: 'Nova has drafted the client email with the workbook attached. Nothing is flagged and the pack is due. Choose what you would do.',
-      notice: 'Select an option below. Your choice is marked, then explained.',
+      body: 'Nova has drafted the client email with the workbook attached. Nothing is flagged and the pack is due. Two decisions, then the result is recorded.',
+      notice: () => {
+        const a = ca();
+        if (a && a.baseline) return 'Your decisions, the feedback on each and the recorded result are on screen.';
+        return 'Choose an option. Your pick is marked and explained, then press Continue for the next decision.';
+      },
       why: 'Training shows attendance. This shows whether the judgment is there when it counts.',
       route: 'sim',
       perform: [
@@ -11029,9 +11033,23 @@ const TECHSPEC_B64 = 'JVBERi0xLjUKJb/3ov4KMSAwIG9iago8PCAvVHlwZSAvT2JqU3RtIC9MZW
           verify: () => !!ui.rcRun || !!(ca() && ca().baseline)
         }
       ],
-      focus: () => document.querySelector('#view .opts'),
+      /* the whole exercise card stays at full strength: the options, the feedback
+         and the Continue button are all live controls, so none of them may be dimmed */
+      focus: () => {
+        const o = document.querySelector('#view .opts');
+        return o ? (o.closest('.card') || o.closest('.panel') || o.parentElement || o) : null;
+      },
       gate: () => { const a = ca(); return !!(a && a.baseline); },
-      gateHint: 'Choose an option in the exercise to record your decision.',
+      gateHint: () => {
+        const r = (typeof ui !== 'undefined') && ui.rcRun;
+        if (!r) return 'Open the exercise to make the decision.';
+        const total = ((r.c && r.c.dps) || []).length || 2;
+        const n = Math.min((r.i || 0) + 1, total);
+        const cont = document.querySelector('#view [data-act="rc-cont"]');
+        if (cont) return 'Decision ' + n + ' of ' + total + ' recorded \u2014 read the feedback, then press Continue.';
+        const done = (r.picks || []).length;
+        return 'Decision ' + n + ' of ' + total + (done ? ' \u2014 choose an option to carry on.' : ': choose one of the options.');
+      },
       result: () => {
         const a = ca();
         return a && a.baseline
@@ -11147,6 +11165,21 @@ const TECHSPEC_B64 = 'JVBERi0xLjUKJb/3ov4KMSAwIG9iago8PCAvVHlwZSAvT2JqU3RtIC9MZW
     return el;
   }
 
+  /* a chapter's hint may be a function, so it can follow the state of the exercise */
+  function noticeOf(c) {
+    try {
+      const n = typeof c.notice === 'function' ? c.notice() : c.notice;
+      return n || '';
+    } catch (e) { return ''; }
+  }
+
+  function hintOf(c) {
+    try {
+      const h = typeof c.gateHint === 'function' ? c.gateHint() : c.gateHint;
+      return h || 'Make the decision on screen to continue.';
+    } catch (e) { return 'Make the decision on screen to continue.'; }
+  }
+
   EX.draw = function () {
     if (!EX.started) return;
     const c = chapter(), el = card(), n = CH().length;
@@ -11179,11 +11212,11 @@ const TECHSPEC_B64 = 'JVBERi0xLjUKJb/3ov4KMSAwIG9iago8PCAvVHlwZSAvT2JqU3RtIC9MZW
             : (res ? '<p class="exg-res"><span aria-hidden="true">✓</span> ' + E(res) + '</p>' : '')) +
       '</div>' +
       (fail ? '<p class="exg-fail" role="alert">' + E(fail) + '</p>' : '') +
-      (!busy && !fail && c.notice
-        ? (c.focus
+      (!busy && !fail && noticeOf(c)
+        ? (currentTarget()
             ? '<p class="exg-look" id="exg-look"><span class="exg-arrow" aria-hidden="true">\u2193</span> ' +
-              '<span class="exg-where">Highlighted below</span>: ' + E(c.notice) + '</p>'
-            : '<p class="exg-look">' + E(c.notice) + '</p>')
+              '<span class="exg-where">Highlighted below</span>: ' + E(noticeOf(c)) + '</p>'
+            : '<p class="exg-look">' + E(noticeOf(c)) + '</p>')
         : '') +
       (!busy && !fail && c.sample ? '<p class="exg-note">' + E(c.sample) + '</p>' : '') +
       (!busy && !fail && c.why ? '<p class="exg-why"><b>Why it matters.</b> ' + E(c.why) + '</p>' : '') +
@@ -11201,7 +11234,7 @@ const TECHSPEC_B64 = 'JVBERi0xLjUKJb/3ov4KMSAwIG9iago8PCAvVHlwZSAvT2JqU3RtIC9MZW
           : '<button class="exg-go sm" type="button" data-act="ex-next"' + (busy || gated ? ' disabled' : '') + '>' +
               (EX.step === n - 1 ? 'Finish' : 'Next') + ' <span aria-hidden="true">→</span></button>') +
       '</div>' +
-      (gated ? '<p class="exg-wait">' + E(c.gateHint || 'Make the decision on screen to continue.') + '</p>' : '') +
+      (gated ? '<p class="exg-wait">' + E(hintOf(c)) + '</p>' : '') +
       (a ? '<p class="exg-ca"><span class="exg-cid">' + E(a.id) + '</span> ' +
            E(typeof caStatusLabel === 'function' ? caStatusLabel(a.status) : a.status) + '</p>' : '');
     place();
@@ -11630,6 +11663,18 @@ const TECHSPEC_B64 = 'JVBERi0xLjUKJb/3ov4KMSAwIG9iago8PCAvVHlwZSAvT2JqU3RtIC9MZW
       setTimeout(() => { markPick(); if (EX.started) EX.draw(); }, 40);
     };
   }
+  /* Continue moves the exercise to the next decision or to its result: redraw the
+     card so the instruction it shows is never one step behind */
+  ['rc-cont', 'rc-finish', 'rc-done'].forEach(act => {
+    if (typeof A[act] !== 'function') return;
+    const fn = A[act];
+    A[act] = function () {
+      const out = fn.apply(this, arguments);
+      setTimeout(() => { if (EX.started) { EX.lastPick = null; EX.draw(); } }, 60);
+      return out;
+    };
+  });
+
   function markPick() {
     try {
       if (!ui.rcRun || !EX.lastPick) return;
